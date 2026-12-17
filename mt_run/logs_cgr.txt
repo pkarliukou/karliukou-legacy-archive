@@ -1,0 +1,6 @@
+
+
+Compiler of a result of the SCP4 to Refal5.
+Your result file is: r_turing_new.ref
+ ------------------------------ cgr54 r_turing_new.ref
+

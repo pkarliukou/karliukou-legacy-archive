@@ -1,0 +1,53 @@
+/*
+$ENTRY Go {
+ = <Prout <Go e.1 >> ;
+}
+*/
+
+* InputFormat: <Go e.41 >
+$ENTRY Go {
+ = <TimeElapsed 0 >
+   <Go ( ) (P) (<Multe >)>
+   <T 'parse xml'> ;
+ (e.101 ) (s.103 ) (e.104 )  = <F6 (e.101 ) s.103 e.104 > ;
+}
+
+T {
+ e.1 = <Prout (' ' <Step > ' ')
+                 ' ' <TimeElapsed > ' - ' e.1 >;
+ }
+
+Multe {
+ =
+ P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P
+ P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P
+ P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P
+ P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P
+ P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P
+ P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P
+ P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P
+ P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P
+ ;
+}
+
+* InputFormat: <F59 (e.101 ) (e.104 ) s.116 >
+F59 {
+ () () Q  = (Q Q Q B ) (B ) () ;
+ () (s.119 e.104 ) Q  = <F6 (Q Q Q ) s.119 e.104 > ;
+ (e.101 s.118 ) (e.104 ) Q  = <F59 (e.101 ) (Q e.104 ) s.118 > ;
+ (e.101 ) () B  = (e.101 Q Q B ) (B ) () ;
+ (e.101 ) (s.123 e.104 ) B  = <F6 (e.101 Q Q ) s.123 e.104 > ;
+}
+
+* InputFormat: <F6 (e.101 ) s.103 e.104 >
+F6 {
+ (e.101 ) B  = (e.101 B ) (B ) () ;
+ (e.101 ) B s.105 e.104  = (e.101 B ) (s.105 ) (e.104 ) ;
+ (e.101 ) Q  = (e.101 Q B ) (B ) () ;
+ (e.101 ) Q s.109 e.104  = <F6 (e.101 Q ) s.109 e.104 > ;
+ () P  = (Q Q B ) (B ) () ;
+ () P s.117 e.104  = <F6 (Q Q ) s.117 e.104 > ;
+ (e.101 s.116 ) P e.104  = <F59 (e.101 ) (e.104 ) s.116 > ;
+}
+
+****************************** The End ************************************

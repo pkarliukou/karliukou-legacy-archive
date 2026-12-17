@@ -1,0 +1,65 @@
+Testing before supercompilation.
+Refal-5 Compiler. Version PZ Dec 16 2026
+Copyright: Refal Systems Inc.
+
+Testing after the first supercompilation.
+Refal-5 Compiler. Version PZ Dec 16 2026
+Copyright: Refal Systems Inc.
+
+Testing after the second supercompilation.
+Refal-5 Compiler. Version PZ Dec 16 2026
+Copyright: Refal Systems Inc.
+
+done TM16
+Testing before supercompilation.
+Refal-5 Compiler. Version PZ Dec 16 2026
+Copyright: Refal Systems Inc.
+
+Testing after the first supercompilation.
+Refal-5 Compiler. Version PZ Dec 16 2026
+Copyright: Refal Systems Inc.
+
+Testing after the second supercompilation.
+Refal-5 Compiler. Version PZ Dec 16 2026
+Copyright: Refal Systems Inc.
+
+done TMPQ16
+Testing before supercompilation.
+Refal-5 Compiler. Version PZ Dec 16 2026
+Copyright: Refal Systems Inc.
+
+Testing after the first supercompilation.
+Refal-5 Compiler. Version PZ Dec 16 2026
+Copyright: Refal Systems Inc.
+
+Testing after the second supercompilation.
+Refal-5 Compiler. Version PZ Dec 16 2026
+Copyright: Refal Systems Inc.
+
+done TMDoublePQ16
+Testing before supercompilation.
+Refal-5 Compiler. Version PZ Dec 16 2026
+Copyright: Refal Systems Inc.
+
+Testing after the first supercompilation.
+Refal-5 Compiler. Version PZ Dec 16 2026
+Copyright: Refal Systems Inc.
+
+Testing after the second supercompilation.
+Refal-5 Compiler. Version PZ Dec 16 2026
+Copyright: Refal Systems Inc.
+
+done TMNPQ16
+Testing before supercompilation.
+Refal-5 Compiler. Version PZ Dec 16 2026
+Copyright: Refal Systems Inc.
+
+Testing after the first supercompilation.
+Refal-5 Compiler. Version PZ Dec 16 2026
+Copyright: Refal Systems Inc.
+
+Testing after the second supercompilation.
+Refal-5 Compiler. Version PZ Dec 16 2026
+Copyright: Refal Systems Inc.
+
+done TMNDoublePQ16

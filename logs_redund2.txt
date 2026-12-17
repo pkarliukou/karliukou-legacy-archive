@@ -1,0 +1,5 @@
+
+
+Clearance of input/output formats in the Scp4's residual program.
+ ------------------------------ redund
+

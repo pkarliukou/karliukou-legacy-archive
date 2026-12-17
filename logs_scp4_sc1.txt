@@ -1,0 +1,341 @@
+
+rm: cannot remove '/home/user/scp4_test/scp4/scpout/F*': No such file or directory
+Start: Thu Dec 17 04:05:19 2026
+690182 Gener
+
+15173453 
+* Function F527 was built from a stack: 
+* <Template__o1 s.218 e.219 > <-h.0 ; <Int_c ((h.0 )((s.220 )e.221 ))> <-h.0 ; h.0 <-e.out ; 
+* InputFormat: <F527 s.218 e.219 s.220 e.221 >
+* OutputFormat: e.out <- e.out
+F527 { 
+    +  s.218 -> Go ;  e.219 -> [];  {Go2 <-s.218 ; (((s.220 )e.221 ))<-e.219 ; s.220 <-s.220 ; e.221 <-e.221 ; } <F527 s.218 , e.219 , s.220 , e.221 >  <- e.out ; 
+    +  s.218 -> Go2 ;  e.219 -> (((s.596 e.595 )e.594 ));  {s.220 <-s.220 ; e.221 <-e.221 ; e.594 <-e.231 ; e.595 <-e.232 ; s.596 <-s.233 ; } {
+:{ 
+    +  e.231 -> ((Instruction (CurrState e.589 )e.587 )e.585 )((State )s.592 )e.231 ;  e.232 -> [];  s.233 -> Go ;  {e.231 <-e.231 ; ((Instruction (CurrState e.589 )e.587 )e.585 )<-t.238 ; e.585 <-e.240 ; e.587 <-e.241 ; e.589 <-e.243 ; ((State )s.592 )<-t.245 ; s.592 <-s.250 ; } {
+:{ 
+    +  e.231 -> ((LeftTape )e.331 )((Symbol )e.334 )((RightTape )e.335 )e.231 ;  s.250 -> stop ;  ((tm )((LeftTape )e.331 )((Symbol )e.334 )((RightTape )e.335 ))<- e.out ; 
+    +  e.231 -> ((LeftTape )e.559 )((Symbol )e.560 )((RightTape )e.561 );  e.241 -> (CurrSymb e.555 )(NextSymb e.556 )(NextState e.557 )(Movement e.558 );  {Step <-s.218 ; (((Go )((Instruction (CurrState e.243 )(CurrSymb e.555 )(NextSymb e.556 )(NextState e.557 )(Movement e.558 ))e.240 )((State )s.250 )((LeftTape )e.559 )((Symbol )e.560 )((RightTape )e.561 )))<-e.219 ; Go <-s.220 ; ((Instruction (CurrState e.243 )(CurrSymb e.555 )(NextSymb e.556 )(NextState e.557 )(Movement e.558 ))e.240 )((State )s.250 )((LeftTape )e.559 )((Symbol )e.560 )((RightTape )e.561 )<-e.221 ; } <F527 s.218 , e.219 , s.220 , e.221 >  <- e.507 ; {Go2 <-s.218 ; (((Go )((Instruction (CurrState e.243 )(CurrSymb e.555 )(NextSymb e.556 )(NextState e.557 )(Movement e.558 ))e.240 )e.507 ))<-e.219 ; Go <-s.220 ; ((Instruction (CurrState e.243 )(CurrSymb e.555 )(NextSymb e.556 )(NextState e.557 )(Movement e.558 ))e.240 )((State )s.250 )((LeftTape )e.559 )((Symbol )e.560 )((RightTape )e.561 )<-e.221 ; } <F527 s.218 , e.219 , s.220 , e.221 >  <- e.out ; 
+}; 
+} <- {e.out };
+* OutputFormat of the preceding block: e.out <- e.out
+
+    +  e.232 -> [];  s.233 -> LeftTape ;  [] <- e.out ; 
+    +  e.232 -> [];  s.233 -> RightTape ;  [] <- e.out ; 
+    +  e.232 -> [];  s.233 -> Nod ;  [] <- e.out ; 
+    +  e.232 -> [];  s.233 -> Symbol ;  [] <- e.out ; 
+    +  e.232 -> [];  s.233 -> Cell ;  [] <- e.out ; 
+    +  e.232 -> [];  s.233 -> State ;  [] <- e.out ; 
+    +  s.233 -> Instruction ;  [] <- e.out ; 
+}; 
+} <- {e.out };
+* OutputFormat of the preceding block: e.out <- e.out
+
+    +  s.218 -> Step ;  e.219 -> (((s.2936 e.2935 )e.2934 ));  {s.220 <-s.220 ; e.221 <-e.221 ; e.2934 <-e.599 ; e.2935 <-e.600 ; s.2936 <-s.601 ; } {
+:{ 
+    +  e.599 -> ((Instruction (CurrState e.2932 )e.2930 )e.2929 )e.599 ;  e.600 -> [];  s.601 -> Go ;  {e.599 <-e.599 ; ((Instruction (CurrState e.2932 )e.2930 )e.2929 )<-t.606 ; e.2929 <-e.608 ; e.2930 <-e.609 ; e.2932 <-e.611 ; } {
+:{ 
+    +  e.599 -> ((State )s.639 )((LeftTape )e.621 )((Symbol )e.626 )((RightTape )e.631 );  e.609 -> (CurrSymb e.824 )(NextSymb e.825 )(NextState e.826 )(Movement e.827 );  e.611 -> [];  {e.608 <-e.608 ; e.621 <-e.621 ; e.626 <-e.626 ; e.631 <-e.631 ; s.639 <-s.639 ; e.824 <-e.718 ; e.825 <-e.719 ; e.826 <-e.720 ; e.827 <-e.721 ; } {
+:{ 
+    +  e.608 -> [];  [] <- e.out ; 
+    +  e.608 -> ((Instruction (CurrState e.778 )(CurrSymb e.779 )(NextSymb e.780 )(NextState e.781 )(Movement e.782 ))e.732 )e.608 ;  ((Instruction (CurrState e.778 )(CurrSymb e.779 )(NextSymb e.780 )(NextState e.781 )(Movement e.782 ))e.732 )<- e.out ; 
+}; 
+} <- {e.788 };
+* OutputFormat of the preceding block: e.788 <- e.out
+{Step <-s.218 ; (((Go )e.788 ((State )s.639 )((LeftTape )e.621 )((Symbol )e.626 )((RightTape )e.631 )))<-e.219 ; Go <-s.220 ; ((Instruction (CurrState )(CurrSymb e.824 )(NextSymb e.825 )(NextState e.826 )(Movement e.827 ))e.608 )((State )s.639 )((LeftTape )e.621 )((Symbol )e.626 )((RightTape )e.631 )<-e.221 ; } <F527 s.218 , e.219 , s.220 , e.221 >  <- e.out ; 
+    +  e.599 -> ((State )s.837 )e.599 ;  e.611 -> s.613 ;  
+:{ 
+    +  e.609 -> (CurrSymb e.2476 )e.609 ;  s.837 -> s.613 ;  {e.599 <-e.599 ; e.608 <-e.608 ; e.609 <-e.609 ; s.613 <-s.613 ; e.2476 <-e.840 ; } {
+:{ 
+    +  e.599 -> ((LeftTape )e.845 )((Symbol )s.863 )((RightTape )e.855 );  e.609 -> (NextSymb e.1037 )(NextState e.1038 )(Movement e.1039 );  e.840 -> [];  {e.608 <-e.608 ; s.613 <-s.613 ; e.845 <-e.845 ; e.855 <-e.855 ; s.863 <-s.863 ; e.1037 <-e.936 ; e.1038 <-e.937 ; e.1039 <-e.938 ; } {
+:{ 
+    +  e.608 -> [];  [] <- e.out ; 
+    +  e.608 -> ((Instruction (CurrState e.994 )(CurrSymb e.995 )(NextSymb e.996 )(NextState e.997 )(Movement e.998 ))e.948 )e.608 ;  ((Instruction (CurrState e.994 )(CurrSymb e.995 )(NextSymb e.996 )(NextState e.997 )(Movement e.998 ))e.948 )<- e.out ; 
+}; 
+} <- {e.1004 };
+* OutputFormat of the preceding block: e.1004 <- e.out
+{Step <-s.218 ; (((Go )e.1004 ((State )s.613 )((LeftTape )e.845 )((Symbol )s.863 )((RightTape )e.855 )))<-e.219 ; Go <-s.220 ; ((Instruction (CurrState s.613 )(CurrSymb )(NextSymb e.1037 )(NextState e.1038 )(Movement e.1039 ))e.608 )((State )s.613 )((LeftTape )e.845 )((Symbol )s.863 )((RightTape )e.855 )<-e.221 ; } <F527 s.218 , e.219 , s.220 , e.221 >  <- e.out ; 
+    +  e.599 -> ((LeftTape )e.1045 )((Symbol )s.1053 )e.599 ;  e.840 -> s.842 ;  
+:{ 
+    +  e.609 -> (NextSymb e.2088 )(NextState e.2089 )(Movement e.2090 )e.609 ;  s.1053 -> s.842 ;  {e.599 <-e.599 ; e.608 <-e.608 ; e.609 <-e.609 ; s.613 <-s.613 ; s.842 <-s.842 ; e.1045 <-e.1045 ; e.2088 <-e.1058 ; e.2089 <-e.1060 ; e.2090 <-e.1062 ; } {
+:{ 
+    +  e.599 -> ((RightTape )e.1067 );  e.1062 -> [];  [] <- e.out ; 
+    +  e.1062 -> s.1064 ;  
+:{ 
+    +  e.599 -> ((RightTape )((Nod )((Cell )s.1393 )e.1387 )e.1383 )e.599 ;  e.1045 -> ((Nod )e.1380 )e.1045 ;  s.1064 -> right ;  {((RightTape )((Nod )((Cell )s.1393 )e.1387 )e.1383 )e.599 <-e.599 ; e.608 <-e.608 ; e.609 <-e.609 ; s.613 <-s.613 ; s.842 <-s.842 ; ((Nod )e.1380 )e.1045 <-e.1045 ; e.1058 <-e.1058 ; e.1060 <-e.1060 ; } {
+:{ 
+    +  e.599 -> ((RightTape )e.1082 );  e.1060 -> [];  [] <- e.out ; 
+    +  e.1060 -> s.1079 ;  s.1079 <- e.out ; 
+    +  e.599 -> ((RightTape )e.1094 );  e.609 -> [];  [] <- e.out ; 
+}; 
+} <- {e.1105 };
+* OutputFormat of the preceding block: e.1105 <- e.out
+{((RightTape )((Nod )((Cell )s.1393 )e.1387 )e.1383 )e.599 <-e.599 ; e.608 <-e.608 ; e.609 <-e.609 ; s.613 <-s.613 ; s.842 <-s.842 ; ((Nod )e.1380 )e.1045 <-e.1045 ; e.1058 <-e.1058 ; e.1060 <-e.1060 ; } {
+:{ 
+    +  e.599 -> ((RightTape )e.1133 );  e.1058 -> [];  [] <- e.out ; 
+    +  e.1058 -> s.1130 ;  s.1130 <- e.out ; 
+    +  e.599 -> ((RightTape )e.1145 );  e.609 -> [];  [] <- e.out ; 
+}; 
+} <- {e.1156 };
+* OutputFormat of the preceding block: e.1156 <- e.out
+{e.599 <-e.599 ; e.608 <-e.608 ; e.609 <-e.609 ; s.613 <-s.613 ; s.842 <-s.842 ; e.1045 <-e.1045 ; e.1058 <-e.1058 ; e.1060 <-e.1060 ; e.1380 <-e.1225 ; e.1383 <-e.1280 ; e.1387 <-e.1284 ; s.1393 <-s.1290 ; } {
+:{ 
+    +  e.599 -> [];  e.1280 -> [];  e.1284 -> [];  [] <- e.out ; 
+    +  e.1284 -> ((Nod )e.1298 )e.1284 ;  ((Nod )e.1298 )<- e.out ; 
+}; 
+} <- {e.1311 };
+* OutputFormat of the preceding block: e.1311 <- e.out
+((State )e.1105 )((LeftTape )((Nod )((Cell )e.1156 )((Nod )e.1380 )))((Symbol )s.1393 )((RightTape )e.1311 )<- e.out ; 
+    +  e.599 -> ((RightTape )((Nod )e.1742 )e.1738 )e.599 ;  e.1045 -> ((Nod )((Cell )s.1736 )e.1730 )e.1045 ;  s.1064 -> left ;  {((RightTape )((Nod )e.1742 )e.1738 )e.599 <-e.599 ; e.608 <-e.608 ; e.609 <-e.609 ; s.613 <-s.613 ; s.842 <-s.842 ; ((Nod )((Cell )s.1736 )e.1730 )e.1045 <-e.1045 ; e.1058 <-e.1058 ; e.1060 <-e.1060 ; } {
+:{ 
+    +  e.599 -> ((RightTape )e.1402 );  e.1060 -> [];  [] <- e.out ; 
+    +  e.1060 -> s.1399 ;  s.1399 <- e.out ; 
+    +  e.599 -> ((RightTape )e.1414 );  e.609 -> [];  [] <- e.out ; 
+}; 
+} <- {e.1425 };
+* OutputFormat of the preceding block: e.1425 <- e.out
+{((RightTape )((Nod )e.1742 )e.1738 )e.599 <-e.599 ; e.608 <-e.608 ; e.609 <-e.609 ; s.613 <-s.613 ; s.842 <-s.842 ; e.1045 <-e.1045 ; e.1058 <-e.1058 ; e.1060 <-e.1060 ; ((Nod )((Cell )s.1736 )e.1730 )<-t.1446 ; e.1730 <-e.1448 ; ((Cell )s.1736 )<-t.1451 ; s.1736 <-e.1453 ; } {
+:{ 
+    +  e.599 -> ((RightTape )e.1473 );  e.1045 -> [];  e.1448 -> [];  [] <- e.out ; 
+    +  e.1448 -> ((Nod )e.1458 )e.1448 ;  ((Nod )e.1458 )<- e.out ; 
+}; 
+} <- {e.1484 };
+* OutputFormat of the preceding block: e.1484 <- e.out
+{((RightTape )((Nod )e.1742 )e.1738 )e.599 <-e.599 ; e.608 <-e.608 ; e.609 <-e.609 ; s.613 <-s.613 ; s.842 <-s.842 ; e.1045 <-e.1045 ; e.1058 <-e.1058 ; e.1060 <-e.1060 ; e.1730 <-e.1510 ; e.1514 <-e.1514 ; } {
+:{ 
+    +  e.599 -> ((RightTape )e.1555 );  e.1058 -> [];  [] <- e.out ; 
+    +  e.1058 -> s.1552 ;  s.1552 <- e.out ; 
+    +  e.599 -> ((RightTape )e.1567 );  e.609 -> [];  [] <- e.out ; 
+}; 
+} <- {e.1578 };
+* OutputFormat of the preceding block: e.1578 <- e.out
+((State )e.1425 )((LeftTape )e.1484 )((Symbol )s.1736 )((RightTape )((Nod )((Cell )e.1578 )((Nod )e.1742 )))<- e.out ; 
+    +  [] <- e.out ; 
+}; 
+
+    +  e.599 -> ((RightTape )e.1749 );  e.609 -> [];  [] <- e.out ; 
+}; 
+} <- {e.2094 };
+* OutputFormat of the preceding block: e.2094 <- e.out
+e.2094 <- e.out ; 
+    +  e.599 -> ((RightTape )e.2321 );  e.609 -> (NextSymb e.2318 )(NextState e.2319 )(Movement e.2320 );  {e.608 <-e.608 ; s.613 <-s.613 ; s.842 <-s.842 ; e.1045 <-e.1045 ; s.1053 <-s.1053 ; e.2318 <-e.2210 ; e.2319 <-e.2211 ; e.2320 <-e.2212 ; e.2321 <-e.2216 ; } {
+:{ 
+    +  e.608 -> [];  [] <- e.out ; 
+    +  e.608 -> ((Instruction (CurrState e.2271 )(CurrSymb e.2272 )(NextSymb e.2273 )(NextState e.2274 )(Movement e.2275 ))e.2225 )e.608 ;  ((Instruction (CurrState e.2271 )(CurrSymb e.2272 )(NextSymb e.2273 )(NextState e.2274 )(Movement e.2275 ))e.2225 )<- e.out ; 
+}; 
+} <- {e.2281 };
+* OutputFormat of the preceding block: e.2281 <- e.out
+{Step <-s.218 ; (((Go )e.2281 ((State )s.613 )((LeftTape )e.1045 )((Symbol )s.1053 )((RightTape )e.2321 )))<-e.219 ; Go <-s.220 ; ((Instruction (CurrState s.613 )(CurrSymb s.842 )(NextSymb e.2318 )(NextState e.2319 )(Movement e.2320 ))e.608 )((State )s.613 )((LeftTape )e.1045 )((Symbol )s.1053 )((RightTape )e.2321 )<-e.221 ; } <F527 s.218 , e.219 , s.220 , e.221 >  <- e.out ; 
+}; 
+
+    +  e.599 -> ((LeftTape )e.2337 )((Symbol )s.2355 )((RightTape )e.2347 );  e.609 -> (NextSymb e.2327 )(NextState e.2329 )(Movement e.2331 );  {e.608 <-e.608 ; s.613 <-s.613 ; e.840 <-e.840 ; e.2327 <-e.2327 ; e.2329 <-e.2329 ; e.2331 <-e.2331 ; e.2337 <-e.2337 ; e.2347 <-e.2347 ; s.2355 <-s.2355 ; } {
+:{ 
+    +  e.608 -> [];  [] <- e.out ; 
+    +  e.608 -> ((Instruction (CurrState e.2428 )(CurrSymb e.2429 )(NextSymb e.2430 )(NextState e.2431 )(Movement e.2432 ))e.2382 )e.608 ;  ((Instruction (CurrState e.2428 )(CurrSymb e.2429 )(NextSymb e.2430 )(NextState e.2431 )(Movement e.2432 ))e.2382 )<- e.out ; 
+}; 
+} <- {e.2438 };
+* OutputFormat of the preceding block: e.2438 <- e.out
+{Step <-s.218 ; (((Go )e.2438 ((State )s.613 )((LeftTape )e.2337 )((Symbol )s.2355 )((RightTape )e.2347 )))<-e.219 ; Go <-s.220 ; ((Instruction (CurrState s.613 )(CurrSymb e.840 )(NextSymb e.2327 )(NextState e.2329 )(Movement e.2331 ))e.608 )((State )s.613 )((LeftTape )e.2337 )((Symbol )s.2355 )((RightTape )e.2347 )<-e.221 ; } <F527 s.218 , e.219 , s.220 , e.221 >  <- e.out ; 
+}; 
+} <- {e.out };
+* OutputFormat of the preceding block: e.out <- e.out
+
+    +  e.599 -> ((LeftTape )e.2750 )((Symbol )e.2751 )((RightTape )e.2752 );  e.609 -> (CurrSymb e.2746 )(NextSymb e.2747 )(NextState e.2748 )(Movement e.2749 );  {e.608 <-e.608 ; s.613 <-s.613 ; s.837 <-s.837 ; e.2746 <-e.2625 ; e.2747 <-e.2626 ; e.2748 <-e.2627 ; e.2749 <-e.2628 ; e.2750 <-e.2633 ; e.2751 <-e.2634 ; e.2752 <-e.2635 ; } {
+:{ 
+    +  e.608 -> [];  [] <- e.out ; 
+    +  e.608 -> ((Instruction (CurrState e.2694 )(CurrSymb e.2695 )(NextSymb e.2696 )(NextState e.2697 )(Movement e.2698 ))e.2648 )e.608 ;  ((Instruction (CurrState e.2694 )(CurrSymb e.2695 )(NextSymb e.2696 )(NextState e.2697 )(Movement e.2698 ))e.2648 )<- e.out ; 
+}; 
+} <- {e.2704 };
+* OutputFormat of the preceding block: e.2704 <- e.out
+{Step <-s.218 ; (((Go )e.2704 ((State )s.837 )((LeftTape )e.2750 )((Symbol )e.2751 )((RightTape )e.2752 )))<-e.219 ; Go <-s.220 ; ((Instruction (CurrState s.613 )(CurrSymb e.2746 )(NextSymb e.2747 )(NextState e.2748 )(Movement e.2749 ))e.608 )((State )s.837 )((LeftTape )e.2750 )((Symbol )e.2751 )((RightTape )e.2752 )<-e.221 ; } <F527 s.218 , e.219 , s.220 , e.221 >  <- e.out ; 
+}; 
+
+    +  e.599 -> ((State )s.2798 )((LeftTape )e.2780 )((Symbol )e.2785 )((RightTape )e.2790 );  e.609 -> (CurrSymb e.2763 )(NextSymb e.2765 )(NextState e.2767 )(Movement e.2769 );  {e.608 <-e.608 ; e.611 <-e.611 ; e.2763 <-e.2763 ; e.2765 <-e.2765 ; e.2767 <-e.2767 ; e.2769 <-e.2769 ; e.2780 <-e.2780 ; e.2785 <-e.2785 ; e.2790 <-e.2790 ; s.2798 <-s.2798 ; } {
+:{ 
+    +  e.608 -> [];  [] <- e.out ; 
+    +  e.608 -> ((Instruction (CurrState e.2871 )(CurrSymb e.2872 )(NextSymb e.2873 )(NextState e.2874 )(Movement e.2875 ))e.2825 )e.608 ;  ((Instruction (CurrState e.2871 )(CurrSymb e.2872 )(NextSymb e.2873 )(NextState e.2874 )(Movement e.2875 ))e.2825 )<- e.out ; 
+}; 
+} <- {e.2881 };
+* OutputFormat of the preceding block: e.2881 <- e.out
+{Step <-s.218 ; (((Go )e.2881 ((State )s.2798 )((LeftTape )e.2780 )((Symbol )e.2785 )((RightTape )e.2790 )))<-e.219 ; Go <-s.220 ; ((Instruction (CurrState e.611 )(CurrSymb e.2763 )(NextSymb e.2765 )(NextState e.2767 )(Movement e.2769 ))e.608 )((State )s.2798 )((LeftTape )e.2780 )((Symbol )e.2785 )((RightTape )e.2790 )<-e.221 ; } <F527 s.218 , e.219 , s.220 , e.221 >  <- e.out ; 
+}; 
+} <- {e.out };
+* OutputFormat of the preceding block: e.out <- e.out
+
+    +  e.600 -> [];  s.601 -> LeftTape ;  [] <- e.out ; 
+    +  e.600 -> [];  s.601 -> RightTape ;  [] <- e.out ; 
+    +  e.600 -> [];  s.601 -> Nod ;  [] <- e.out ; 
+    +  e.600 -> [];  s.601 -> Symbol ;  [] <- e.out ; 
+    +  e.600 -> [];  s.601 -> Cell ;  [] <- e.out ; 
+    +  e.600 -> [];  s.601 -> State ;  [] <- e.out ; 
+    +  s.601 -> Instruction ;  [] <- e.out ; 
+}; 
+} <- {e.out };
+* OutputFormat of the preceding block: e.out <- e.out
+
+    +  [] <- e.out ; 
+} 
+
+The top of a whole subgraph was built:
+e.41 -> ((s.103 )e.101 );  {s.103 <-s.218 ; [] <-e.219 ; s.103 <-s.220 ; e.101 <-e.221 ; } <F527 s.218 , e.219 , s.220 , e.221 >  <- e.out ; 
+Content: F527 GRAPH 
+
+* Format: <GRAPH1 > <- { e.out }
+GRAPH1 { 
+e.41 -> ((s.103 )e.101 );  {s.103 <-s.218 ; [] <-e.219 ; s.103 <-s.220 ; e.101 <-e.221 ; } <F527 s.218 , e.219 , s.220 , e.221 >  <- e.2950 ; {e.2950 <-e.out ; } /* output */}
+
+* Format: <F527 s.218 e.219 s.220 e.221 > <- { e.out }
+F527 { 
+    +  s.218 -> Go ;  e.219 -> [];  {Go2 <-s.218 ; (((s.220 )e.221 ))<-e.219 ; s.220 <-s.220 ; e.221 <-e.221 ; } <F527 s.218 , e.219 , s.220 , e.221 >  <- e.2941 ; {e.2941 <-e.out ; } /* output */
+    +  s.218 -> Go2 ;  e.219 -> (((s.596 e.595 )e.594 ));  {s.220 <-s.220 ; e.221 <-e.221 ; e.594 <-e.231 ; e.595 <-e.232 ; s.596 <-s.233 ; } {
+:{ 
+    +  e.231 -> ((Instruction (CurrState e.589 )e.587 )e.585 )((State )s.592 )e.231 ;  e.232 -> [];  s.233 -> Go ;  {e.231 <-e.231 ; ((Instruction (CurrState e.589 )e.587 )e.585 )<-t.238 ; e.585 <-e.240 ; e.587 <-e.241 ; e.589 <-e.243 ; ((State )s.592 )<-t.245 ; s.592 <-s.250 ; } {
+:{ 
+    +  e.231 -> ((LeftTape )e.331 )((Symbol )e.334 )((RightTape )e.335 )e.231 ;  s.250 -> stop ;  {((tm )((LeftTape )e.331 )((Symbol )e.334 )((RightTape )e.335 ))<-e.out ; } /* output */
+    +  e.231 -> ((LeftTape )e.559 )((Symbol )e.560 )((RightTape )e.561 );  e.241 -> (CurrSymb e.555 )(NextSymb e.556 )(NextState e.557 )(Movement e.558 );  {Step <-s.218 ; (((Go )((Instruction (CurrState e.243 )(CurrSymb e.555 )(NextSymb e.556 )(NextState e.557 )(Movement e.558 ))e.240 )((State )s.250 )((LeftTape )e.559 )((Symbol )e.560 )((RightTape )e.561 )))<-e.219 ; Go <-s.220 ; ((Instruction (CurrState e.243 )(CurrSymb e.555 )(NextSymb e.556 )(NextState e.557 )(Movement e.558 ))e.240 )((State )s.250 )((LeftTape )e.559 )((Symbol )e.560 )((RightTape )e.561 )<-e.221 ; } <F527 s.218 , e.219 , s.220 , e.221 >  <- e.2942 ; {Go2 <-s.218 ; (((Go )((Instruction (CurrState e.243 )(CurrSymb e.555 )(NextSymb e.556 )(NextState e.557 )(Movement e.558 ))e.240 )e.2942 ))<-e.219 ; Go <-s.220 ; ((Instruction (CurrState e.243 )(CurrSymb e.555 )(NextSymb e.556 )(NextState e.557 )(Movement e.558 ))e.240 )((State )s.250 )((LeftTape )e.559 )((Symbol )e.560 )((RightTape )e.561 )<-e.221 ; } <F527 s.218 , e.219 , s.220 , e.221 >  <- e.2943 ; {e.2943 <-e.out ; } /* output */
+}; 
+} <- {e.out };
+{e.out <-e.out ; } /* output */
+    +  e.232 -> [];  s.233 -> LeftTape ;  {[] <-e.out ; } /* output */
+    +  e.232 -> [];  s.233 -> RightTape ;  {[] <-e.out ; } /* output */
+    +  e.232 -> [];  s.233 -> Nod ;  {[] <-e.out ; } /* output */
+    +  e.232 -> [];  s.233 -> Symbol ;  {[] <-e.out ; } /* output */
+    +  e.232 -> [];  s.233 -> Cell ;  {[] <-e.out ; } /* output */
+    +  e.232 -> [];  s.233 -> State ;  {[] <-e.out ; } /* output */
+    +  s.233 -> Instruction ;  {[] <-e.out ; } /* output */
+}; 
+} <- {e.out };
+{e.out <-e.out ; } /* output */
+    +  s.218 -> Step ;  e.219 -> (((s.2936 e.2935 )e.2934 ));  {s.220 <-s.220 ; e.221 <-e.221 ; e.2934 <-e.599 ; e.2935 <-e.600 ; s.2936 <-s.601 ; } {
+:{ 
+    +  e.599 -> ((Instruction (CurrState e.2932 )e.2930 )e.2929 )e.599 ;  e.600 -> [];  s.601 -> Go ;  {e.599 <-e.599 ; ((Instruction (CurrState e.2932 )e.2930 )e.2929 )<-t.606 ; e.2929 <-e.608 ; e.2930 <-e.609 ; e.2932 <-e.611 ; } {
+:{ 
+    +  e.599 -> ((State )s.639 )((LeftTape )e.621 )((Symbol )e.626 )((RightTape )e.631 );  e.609 -> (CurrSymb e.824 )(NextSymb e.825 )(NextState e.826 )(Movement e.827 );  e.611 -> [];  {e.608 <-e.608 ; e.621 <-e.621 ; e.626 <-e.626 ; e.631 <-e.631 ; s.639 <-s.639 ; e.824 <-e.718 ; e.825 <-e.719 ; e.826 <-e.720 ; e.827 <-e.721 ; } {
+:{ 
+    +  e.608 -> [];  {[] <-e.788 ; } /* output */
+    +  e.608 -> ((Instruction (CurrState e.778 )(CurrSymb e.779 )(NextSymb e.780 )(NextState e.781 )(Movement e.782 ))e.732 )e.608 ;  {((Instruction (CurrState e.778 )(CurrSymb e.779 )(NextSymb e.780 )(NextState e.781 )(Movement e.782 ))e.732 )<-e.788 ; } /* output */
+}; 
+} <- {e.788 };
+{Step <-s.218 ; (((Go )e.788 ((State )s.639 )((LeftTape )e.621 )((Symbol )e.626 )((RightTape )e.631 )))<-e.219 ; Go <-s.220 ; ((Instruction (CurrState )(CurrSymb e.824 )(NextSymb e.825 )(NextState e.826 )(Movement e.827 ))e.608 )((State )s.639 )((LeftTape )e.621 )((Symbol )e.626 )((RightTape )e.631 )<-e.221 ; } <F527 s.218 , e.219 , s.220 , e.221 >  <- e.2944 ; {e.2944 <-e.out ; } /* output */
+    +  e.599 -> ((State )s.837 )e.599 ;  e.611 -> s.613 ;  
+:{ 
+    +  e.609 -> (CurrSymb e.2476 )e.609 ;  s.837 -> s.613 ;  {e.599 <-e.599 ; e.608 <-e.608 ; e.609 <-e.609 ; s.613 <-s.613 ; e.2476 <-e.840 ; } {
+:{ 
+    +  e.599 -> ((LeftTape )e.845 )((Symbol )s.863 )((RightTape )e.855 );  e.609 -> (NextSymb e.1037 )(NextState e.1038 )(Movement e.1039 );  e.840 -> [];  {e.608 <-e.608 ; s.613 <-s.613 ; e.845 <-e.845 ; e.855 <-e.855 ; s.863 <-s.863 ; e.1037 <-e.936 ; e.1038 <-e.937 ; e.1039 <-e.938 ; } {
+:{ 
+    +  e.608 -> [];  {[] <-e.1004 ; } /* output */
+    +  e.608 -> ((Instruction (CurrState e.994 )(CurrSymb e.995 )(NextSymb e.996 )(NextState e.997 )(Movement e.998 ))e.948 )e.608 ;  {((Instruction (CurrState e.994 )(CurrSymb e.995 )(NextSymb e.996 )(NextState e.997 )(Movement e.998 ))e.948 )<-e.1004 ; } /* output */
+}; 
+} <- {e.1004 };
+{Step <-s.218 ; (((Go )e.1004 ((State )s.613 )((LeftTape )e.845 )((Symbol )s.863 )((RightTape )e.855 )))<-e.219 ; Go <-s.220 ; ((Instruction (CurrState s.613 )(CurrSymb )(NextSymb e.1037 )(NextState e.1038 )(Movement e.1039 ))e.608 )((State )s.613 )((LeftTape )e.845 )((Symbol )s.863 )((RightTape )e.855 )<-e.221 ; } <F527 s.218 , e.219 , s.220 , e.221 >  <- e.2945 ; {e.2945 <-e.out ; } /* output */
+    +  e.599 -> ((LeftTape )e.1045 )((Symbol )s.1053 )e.599 ;  e.840 -> s.842 ;  
+:{ 
+    +  e.609 -> (NextSymb e.2088 )(NextState e.2089 )(Movement e.2090 )e.609 ;  s.1053 -> s.842 ;  {e.599 <-e.599 ; e.608 <-e.608 ; e.609 <-e.609 ; s.613 <-s.613 ; s.842 <-s.842 ; e.1045 <-e.1045 ; e.2088 <-e.1058 ; e.2089 <-e.1060 ; e.2090 <-e.1062 ; } {
+:{ 
+    +  e.599 -> ((RightTape )e.1067 );  e.1062 -> [];  {[] <-e.2094 ; } /* output */
+    +  e.1062 -> s.1064 ;  
+:{ 
+    +  e.599 -> ((RightTape )((Nod )((Cell )s.1393 )e.1387 )e.1383 )e.599 ;  e.1045 -> ((Nod )e.1380 )e.1045 ;  s.1064 -> right ;  {((RightTape )((Nod )((Cell )s.1393 )e.1387 )e.1383 )e.599 <-e.599 ; e.608 <-e.608 ; e.609 <-e.609 ; s.613 <-s.613 ; s.842 <-s.842 ; ((Nod )e.1380 )e.1045 <-e.1045 ; e.1058 <-e.1058 ; e.1060 <-e.1060 ; } {
+:{ 
+    +  e.599 -> ((RightTape )e.1082 );  e.1060 -> [];  {[] <-e.1105 ; } /* output */
+    +  e.1060 -> s.1079 ;  {s.1079 <-e.1105 ; } /* output */
+    +  e.599 -> ((RightTape )e.1094 );  e.609 -> [];  {[] <-e.1105 ; } /* output */
+}; 
+} <- {e.1105 };
+{((RightTape )((Nod )((Cell )s.1393 )e.1387 )e.1383 )e.599 <-e.599 ; e.608 <-e.608 ; e.609 <-e.609 ; s.613 <-s.613 ; s.842 <-s.842 ; ((Nod )e.1380 )e.1045 <-e.1045 ; e.1058 <-e.1058 ; e.1060 <-e.1060 ; } {
+:{ 
+    +  e.599 -> ((RightTape )e.1133 );  e.1058 -> [];  {[] <-e.1156 ; } /* output */
+    +  e.1058 -> s.1130 ;  {s.1130 <-e.1156 ; } /* output */
+    +  e.599 -> ((RightTape )e.1145 );  e.609 -> [];  {[] <-e.1156 ; } /* output */
+}; 
+} <- {e.1156 };
+{e.599 <-e.599 ; e.608 <-e.608 ; e.609 <-e.609 ; s.613 <-s.613 ; s.842 <-s.842 ; e.1045 <-e.1045 ; e.1058 <-e.1058 ; e.1060 <-e.1060 ; e.1380 <-e.1225 ; e.1383 <-e.1280 ; e.1387 <-e.1284 ; s.1393 <-s.1290 ; } {
+:{ 
+    +  e.599 -> [];  e.1280 -> [];  e.1284 -> [];  {[] <-e.1311 ; } /* output */
+    +  e.1284 -> ((Nod )e.1298 )e.1284 ;  {((Nod )e.1298 )<-e.1311 ; } /* output */
+}; 
+} <- {e.1311 };
+{((State )e.1105 )((LeftTape )((Nod )((Cell )e.1156 )((Nod )e.1380 )))((Symbol )s.1393 )((RightTape )e.1311 )<-e.2094 ; } /* output */
+    +  e.599 -> ((RightTape )((Nod )e.1742 )e.1738 )e.599 ;  e.1045 -> ((Nod )((Cell )s.1736 )e.1730 )e.1045 ;  s.1064 -> left ;  {((RightTape )((Nod )e.1742 )e.1738 )e.599 <-e.599 ; e.608 <-e.608 ; e.609 <-e.609 ; s.613 <-s.613 ; s.842 <-s.842 ; ((Nod )((Cell )s.1736 )e.1730 )e.1045 <-e.1045 ; e.1058 <-e.1058 ; e.1060 <-e.1060 ; } {
+:{ 
+    +  e.599 -> ((RightTape )e.1402 );  e.1060 -> [];  {[] <-e.1425 ; } /* output */
+    +  e.1060 -> s.1399 ;  {s.1399 <-e.1425 ; } /* output */
+    +  e.599 -> ((RightTape )e.1414 );  e.609 -> [];  {[] <-e.1425 ; } /* output */
+}; 
+} <- {e.1425 };
+{((RightTape )((Nod )e.1742 )e.1738 )e.599 <-e.599 ; e.608 <-e.608 ; e.609 <-e.609 ; s.613 <-s.613 ; s.842 <-s.842 ; e.1045 <-e.1045 ; e.1058 <-e.1058 ; e.1060 <-e.1060 ; ((Nod )((Cell )s.1736 )e.1730 )<-t.1446 ; e.1730 <-e.1448 ; ((Cell )s.1736 )<-t.1451 ; s.1736 <-e.1453 ; } {
+:{ 
+    +  e.599 -> ((RightTape )e.1473 );  e.1045 -> [];  e.1448 -> [];  {[] <-e.1484 ; } /* output */
+    +  e.1448 -> ((Nod )e.1458 )e.1448 ;  {((Nod )e.1458 )<-e.1484 ; } /* output */
+}; 
+} <- {e.1484 };
+{((RightTape )((Nod )e.1742 )e.1738 )e.599 <-e.599 ; e.608 <-e.608 ; e.609 <-e.609 ; s.613 <-s.613 ; s.842 <-s.842 ; e.1045 <-e.1045 ; e.1058 <-e.1058 ; e.1060 <-e.1060 ; e.1730 <-e.1510 ; e.1514 <-e.1514 ; } {
+:{ 
+    +  e.599 -> ((RightTape )e.1555 );  e.1058 -> [];  {[] <-e.1578 ; } /* output */
+    +  e.1058 -> s.1552 ;  {s.1552 <-e.1578 ; } /* output */
+    +  e.599 -> ((RightTape )e.1567 );  e.609 -> [];  {[] <-e.1578 ; } /* output */
+}; 
+} <- {e.1578 };
+{((State )e.1425 )((LeftTape )e.1484 )((Symbol )s.1736 )((RightTape )((Nod )((Cell )e.1578 )((Nod )e.1742 )))<-e.2094 ; } /* output */
+    +  {[] <-e.2094 ; } /* output */
+}; 
+
+    +  e.599 -> ((RightTape )e.1749 );  e.609 -> [];  {[] <-e.2094 ; } /* output */
+}; 
+} <- {e.2094 };
+{e.2094 <-e.out ; } /* output */
+    +  e.599 -> ((RightTape )e.2321 );  e.609 -> (NextSymb e.2318 )(NextState e.2319 )(Movement e.2320 );  {e.608 <-e.608 ; s.613 <-s.613 ; s.842 <-s.842 ; e.1045 <-e.1045 ; s.1053 <-s.1053 ; e.2318 <-e.2210 ; e.2319 <-e.2211 ; e.2320 <-e.2212 ; e.2321 <-e.2216 ; } {
+:{ 
+    +  e.608 -> [];  {[] <-e.2281 ; } /* output */
+    +  e.608 -> ((Instruction (CurrState e.2271 )(CurrSymb e.2272 )(NextSymb e.2273 )(NextState e.2274 )(Movement e.2275 ))e.2225 )e.608 ;  {((Instruction (CurrState e.2271 )(CurrSymb e.2272 )(NextSymb e.2273 )(NextState e.2274 )(Movement e.2275 ))e.2225 )<-e.2281 ; } /* output */
+}; 
+} <- {e.2281 };
+{Step <-s.218 ; (((Go )e.2281 ((State )s.613 )((LeftTape )e.1045 )((Symbol )s.1053 )((RightTape )e.2321 )))<-e.219 ; Go <-s.220 ; ((Instructi
+on (CurrState s.613 )(CurrSymb s.842 )(NextSymb e.2318 )(NextState e.2319 )(Movement e.2320 ))e.608 )((State )s.613 )((LeftTape )e.1045 )((Symbol )s.1053 )((RightTape )e.2321 )<-e.221 ; } <F527 s.218 , e.219 , s.220 , e.221 >  <- e.2946 ; {e.2946 <-e.out ; } /* output */
+}; 
+
+    +  e.599 -> ((LeftTape )e.2337 )((Symbol )s.2355 )((RightTape )e.2347 );  e.609 -> (NextSymb e.2327 )(NextState e.2329 )(Movement e.2331 );  {e.608 <-e.608 ; s.613 <-s.613 ; e.840 <-e.840 ; e.2327 <-e.2327 ; e.2329 <-e.2329 ; e.2331 <-e.2331 ; e.2337 <-e.2337 ; e.2347 <-e.2347 ; s.2355 <-s.2355 ; } {
+:{ 
+    +  e.608 -> [];  {[] <-e.2438 ; } /* output */
+    +  e.608 -> ((Instruction (CurrState e.2428 )(CurrSymb e.2429 )(NextSymb e.2430 )(NextState e.2431 )(Movement e.2432 ))e.2382 )e.608 ;  {((Instruction (CurrState e.2428 )(CurrSymb e.2429 )(NextSymb e.2430 )(NextState e.2431 )(Movement e.2432 ))e.2382 )<-e.2438 ; } /* output */
+}; 
+} <- {e.2438 };
+{Step <-s.218 ; (((Go )e.2438 ((State )s.613 )((LeftTape )e.2337 )((Symbol )s.2355 )((RightTape )e.2347 )))<-e.219 ; Go <-s.220 ; ((Instruction (CurrState s.613 )(CurrSymb e.840 )(NextSymb e.2327 )(NextState e.2329 )(Movement e.2331 ))e.608 )((State )s.613 )((LeftTape )e.2337 )((Symbol )s.2355 )((RightTape )e.2347 )<-e.221 ; } <F527 s.218 , e.219 , s.220 , e.221 >  <- e.2947 ; {e.2947 <-e.out ; } /* output */
+}; 
+} <- {e.out };
+{e.out <-e.out ; } /* output */
+    +  e.599 -> ((LeftTape )e.2750 )((Symbol )e.2751 )((RightTape )e.2752 );  e.609 -> (CurrSymb e.2746 )(NextSymb e.2747 )(NextState e.2748 )(Movement e.2749 );  {e.608 <-e.608 ; s.613 <-s.613 ; s.837 <-s.837 ; e.2746 <-e.2625 ; e.2747 <-e.2626 ; e.2748 <-e.2627 ; e.2749 <-e.2628 ; e.2750 <-e.2633 ; e.2751 <-e.2634 ; e.2752 <-e.2635 ; } {
+:{ 
+    +  e.608 -> [];  {[] <-e.2704 ; } /* output */
+    +  e.608 -> ((Instruction (CurrState e.2694 )(CurrSymb e.2695 )(NextSymb e.2696 )(NextState e.2697 )(Movement e.2698 ))e.2648 )e.608 ;  {((Instruction (CurrState e.2694 )(CurrSymb e.2695 )(NextSymb e.2696 )(NextState e.2697 )(Movement e.2698 ))e.2648 )<-e.2704 ; } /* output */
+}; 
+} <- {e.2704 };
+{Step <-s.218 ; (((Go )e.2704 ((State )s.837 )((LeftTape )e.2750 )((Symbol )e.2751 )((RightTape )e.2752 )))<-e.219 ; Go <-s.220 ; ((Instruction (CurrState s.613 )(CurrSymb e.2746 )(NextSymb e.2747 )(NextState e.2748 )(Movement e.2749 ))e.608 )((State )s.837 )((LeftTape )e.2750 )((Symbol )e.2751 )((RightTape )e.2752 )<-e.221 ; } <F527 s.218 , e.219 , s.220 , e.221 >  <- e.2948 ; {e.2948 <-e.out ; } /* output */
+}; 
+
+    +  e.599 -> ((State )s.2798 )((LeftTape )e.2780 )((Symbol )e.2785 )((RightTape )e.2790 );  e.609 -> (CurrSymb e.2763 )(NextSymb e.2765 )(NextState e.2767 )(Movement e.2769 );  {e.608 <-e.608 ; e.611 <-e.611 ; e.2763 <-e.2763 ; e.2765 <-e.2765 ; e.2767 <-e.2767 ; e.2769 <-e.2769 ; e.2780 <-e.2780 ; e.2785 <-e.2785 ; e.2790 <-e.2790 ; s.2798 <-s.2798 ; } {
+:{ 
+    +  e.608 -> [];  {[] <-e.2881 ; } /* output */
+    +  e.608 -> ((Instruction (CurrState e.2871 )(CurrSymb e.2872 )(NextSymb e.2873 )(NextState e.2874 )(Movement e.2875 ))e.2825 )e.608 ;  {((Instruction (CurrState e.2871 )(CurrSymb e.2872 )(NextSymb e.2873 )(NextState e.2874 )(Movement e.2875 ))e.2825 )<-e.2881 ; } /* output */
+}; 
+} <- {e.2881 };
+{Step <-s.218 ; (((Go )e.2881 ((State )s.2798 )((LeftTape )e.2780 )((Symbol )e.2785 )((RightTape )e.2790 )))<-e.219 ; Go <-s.220 ; ((Instruction (CurrState e.611 )(CurrSymb e.2763 )(NextSymb e.2765 )(NextState e.2767 )(Movement e.2769 ))e.608 )((State )s.2798 )((LeftTape )e.2780 )((Symbol )e.2785 )((RightTape )e.2790 )<-e.221 ; } <F527 s.218 , e.219 , s.220 , e.221 >  <- e.2949 ; {e.2949 <-e.out ; } /* output */
+}; 
+} <- {e.out };
+{e.out <-e.out ; } /* output */
+    +  e.600 -> [];  s.601 -> LeftTape ;  {[] <-e.out ; } /* output */
+    +  e.600 -> [];  s.601 -> RightTape ;  {[] <-e.out ; } /* output */
+    +  e.600 -> [];  s.601 -> Nod ;  {[] <-e.out ; } /* output */
+    +  e.600 -> [];  s.601 -> Symbol ;  {[] <-e.out ; } /* output */
+    +  e.600 -> [];  s.601 -> Cell ;  {[] <-e.out ; } /* output */
+    +  e.600 -> [];  s.601 -> State ;  {[] <-e.out ; } /* output */
+    +  s.601 -> Instruction ;  {[] <-e.out ; } /* output */
+}; 
+} <- {e.out };
+{e.out <-e.out ; } /* output */
+    +  {[] <-e.out ; } /* output */
+}
+Finish: Thu Dec 17 04:05:36 2026
+Please, type _g_ if prompted _TRACE>_.
+ ------------------------------ scp4 xxx
+

@@ -1,0 +1,70 @@
+*$MST_FROM_ENTRY;
+
+$ENTRY Go {
+ = <TimeElapsed 0 >
+    <Go ( ) ( P ) (<Multe >)>
+   <T 'parse xml'> ;
+*  = <Prout <Go ( ) ( P ) (P P P P P P P P P )>>;
+ (e.LeftTape) (s.symbol) (e.RightTape) =
+   <Turing (
+       (start     B  B  stop      right)
+       (start     Q  Q  start     right)
+       (start     P  Q  moveleft  left )
+       (moveleft  Q  Q  moveleft  left )
+       (moveleft  B  Q  start     right) )
+   (start)  (e.LeftTape) (s.symbol) (e.RightTape) >;
+ }
+
+T {
+ e.1 = <Prout (' ' <Step > ' ')
+                 ' ' <TimeElapsed > ' - ' e.1 >;
+ }
+
+Multe {
+ =
+  P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P
+  P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P
+  P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P
+  P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P
+  P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P
+  P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P
+  P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P
+  P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P
+  P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P
+  P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P
+  P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P
+  P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P
+  P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P
+  P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P
+  P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P
+  P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P P
+  ;
+}
+
+
+Turing  {
+  (e.instr) (stop) (e.left) (s.symbol) (e.right) =
+                    (e.left) (s.symbol) (e.right) ;
+
+  (e.instr) (s.q) (e.left) (s.symbol) (e.right)  =
+           <Turing (e.instr) <Turing1 
+                             <Search (s.q s.symbol) (e.instr)> 
+                             (e.left) (s.symbol) (e.right)>  >;
+ }
+
+Turing1   {
+ (s.c s.r left) ( ) (s.symbol) (e.right) = 
+                         (s.r) ( ) ( B ) (s.c e.right) ;
+ (s.c s.r left) (e.left s.a) (s.symbol) (e.right) =
+                         (s.r) (e.left) (s.a) (s.c e.right) ;
+ (s.c s.r right) (e.left) (s.symbol) ( ) =
+                         (s.r) (e.left s.c) ( B ) ( ) ;
+ (s.c s.r right) (e.left) (s.symbol) (s.a e.right) =
+                         (s.r) (e.left s.c) (s.a) (e.right) ;
+ }
+
+Search   {
+  (s.q s.b) ((s.q s.b s.NextSymbol s.NextState s.Movement) e.instr) =
+                     (s.NextSymbol s.NextState s.Movement);
+  (s.q s.b) ((e.1) e.2) = <Search (s.q s.b) (e.2)>;
+ }

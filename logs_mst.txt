@@ -1,0 +1,4 @@
+
+Compiler of a MST-scheme language to the SCP4s inner representation of configurations.
+ ------------------------------ mst4 inr/Gmst
+

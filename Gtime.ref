@@ -1,0 +1,110 @@
+
+$ENTRY Go { = <Go1 <Arg 1>>; }
+Go1 { e.1 = <Go2 e.1>; }
+
+Go2 {
+ e.1 = <Open 'r' 1 e.1 '.bat'>
+       <Open 'w' 2 e.1 <Arg 2> '.htm'>
+
+<Putout 2 '<html>' >
+<Putout 2 '<head>' >
+<Putout 2 '<meta http-equiv="Content-Type"' >
+<Putout 2 'content="text/html; charset=windows-1251">' >
+<Putout 2 '<meta name="GENERATOR" content="Microsoft FrontPage Express 2.0">' >
+<Putout 2 '<title>time</title>' >
+<Putout 2 '</head>' >
+<Putout 2 '<body bgcolor="#FFFFFF">' >
+<Putout 2 '<p>&nbsp;</p>' >
+<Putout 2 '<div align="left">' >
+<Putout 2 '<table border="4" cellpadding="4">' >
+<Putout 2 '    <tr>' >
+<Putout 2 '        <td>Номер</td>' >
+<Putout 2 '        <td>1</td>' >
+<Putout 2 '        <td>2</td>' >
+<Putout 2 '        <td>3</td>' >
+<Putout 2 '        <td>4</td>' >
+<Putout 2 '        <td>Kstep</td>' >
+<Putout 2 '        <td>Ktime</td>' >
+<Putout 2 '    </tr>' >
+
+    <A <Get 1>>
+
+<Putout 2 '</table>' >
+<Putout 2 '</div>' >
+<Putout 2 '<p>&nbsp;</p>' >
+<Putout 2 '</body>' >
+<Putout 2 '</html>' >
+          ;
+ }
+
+A {
+'call vt_scp ' e.1 0 e.2 = <B <Del e.1>>;
+ e.1 0 e.2 = ;
+ 'call vt_scp ' e.1 = <B <Del e.1>>
+                   <A <Get 1>>;
+ }
+
+Del {
+ e.1 ' ' e.2 =  <Del e.1 e.2>;
+ e.1 '.' e.2 =  <Del e.1 e.2>;
+ e.1 = e.1;
+ }
+
+B {
+ e.1 = 
+  <F (e.1)
+    (  <Open 'r' 3 'Result\\' e.1 '\\' 'r_' e.1 <Arg 2> '.txt'>
+       <C <Get 3>> )
+    (  <Open 'r' 3 'Result\\' e.1 '\\' 's_' e.1 <Arg 2> '.txt'>
+       <C <Get 3>> )
+    (  <Open 'r' 3 'Result\\' e.1 '\\' 's_' e.1 <Arg 2> '_2.txt'>
+       <C <Get 3>> ) > ; 
+ }
+
+C {
+ e.1 0 e.2 = ;
+ e.1 = <D <Del e.1>>
+       <C <Get 3>>;
+ }
+
+D {
+  '(' e.1 ')' e.2 '-' e.3 = <Numb e.1> <Numb <Del e.2>>;
+}
+
+F {
+ (e.name) (e.1) (e.2) (e.3) =
+<Putout 2 '<tr>' >
+<Putout 2 '<td>' e.name '</td>' >
+     <H (<G e.1>) (<G e.2>) (<G e.3>)>
+<Putout 2 '</tr>' >
+ ;
+ }
+
+G {
+ s.1 s.2 s.3 s.4 s.5 s.6 = <Sub (s.3) s.1>
+                           <Sub (s.4) s.2>; 
+}
+
+H {
+  (s.1 s.2) (s.3 s.4) (s.5 s.6) =  <H1 s.1 s.2  s.5 s.6
+   <L s.1 s.5>
+   <L s.2 s.6> >;
+ }
+
+H1 {
+  = ;
+
+ 'inf' e.2 =
+  <Putout 2 '<td>'  'inf'  '</td>'  >
+  <H1 e.2>;
+
+ s.1 e.2 =
+  <Putout 2 '<td>' <Symb s.1> '</td>'  >
+  <H1 e.2>;
+}
+
+L {
+ s.1 0 = 'inf';
+ s.1 s.2 = <Div (s.1) s.2>;
+}
+

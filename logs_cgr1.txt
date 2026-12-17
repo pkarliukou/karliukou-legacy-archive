@@ -1,0 +1,6 @@
+
+
+Compiler of a result of the SCP4 to Refal5.
+Your result file is: result/TM/r_TM.ref
+ ------------------------------ cgr54 result/TM/r_TM.ref
+

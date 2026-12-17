@@ -1,0 +1,256 @@
+* Alexandr Korlyukov
+*     03.08.2000
+*     24.12.2001
+*  xslt_ref.ref - Parser a xslt-program to a refal-5 expression.
+
+$EXTRN  XmlRef5;
+$EXTRN DTD_REF;
+
+$ENTRY Go {
+    = <AA (<Arg 1>) (<Arg 2>)>  <DTD_REF (<Arg 3>) >;
+ }
+
+AA {
+  (e.1) (   ) = <A (<XSLT e.1>) (<REF e.1>) >;
+  (e.1) (e.2) = <A (<XSLT e.1>) (<REF e.2>) >;
+ }
+
+A {
+   (e.xslt) (e.ref) = <Open 'w' 2 e.ref>
+                      <XsltRef5 e.xslt>;
+ }
+
+XSLT {
+   e.1 '.' e.2 = e.1 '.' e.2;
+   e.1         = e.1 '.xsl' ;
+ }
+
+REF {
+   e.1 '.' e.2 = e.1 '.' e.2;
+   e.1         = e.1 '.ref' ;
+ }
+
+XsltRef5 {
+   e.name = <Open 'r' 7 e.name>
+            <XRef5 <Xsl <Tparser <XmlRef5 7 All Text>>>>;
+ }
+
+Tparser {
+  = ;
+ (((xsl text)) e.text) e.xml2 = (((xsl text)) e.text) <Tparser e.xml2>;
+ (Text e.text) e.xml2 = <PC e.text> <Tparser e.xml2>;
+ ((e.tag) e.xml1) e.xml2 = ((e.tag) <Tparser e.xml1>) <Tparser e.xml2>;
+ }
+
+PC {
+ e.1 = <PC1 ( ) e.1>;
+ }
+
+PC1 {
+  (e.a) ' '  e.1 = <PC1 (e.a ' ' ) e.1>;
+  (e.a) '\n' e.1 = <PC1 (e.a '\n') e.1>;
+  (e.a) '\t' e.1 = <PC1 (e.a '\t') e.1>;
+  (e.a) '\r' e.1 = <PC1 (e.a '\r') e.1>;
+  (e.a) = ;
+  (e.a) e.1 = <Implode_Ext e.a e.1>;
+ }
+*==============================================
+Xsl {
+   s.text e.xml = s.text <Xsl e.xml>;
+   = ;
+   (Text e.text) e.xml2 = <Implode_Ext e.text> <Xsl e.xml2>;
+   (e.xml1) e.xml2 = ( <Xsl1 e.xml1> ) <Xsl e.xml2>;
+ }
+
+Xsl1 {
+   (s.tag e.attr) e.xml = (s.tag <XslAttr e.attr> ) <Xsl e.xml>;
+   (t.tag e.attr) e.xml = ( <Xsl2 ("xsl") t.tag e.attr> ) 
+                          <Xsl e.xml>;
+ }
+
+XslAttr {
+   = ;
+  (s.tag e.1) e.2 = (s.tag '\"'  e.1 '\"' ) <XslAttr e.2>;
+ }
+
+Xsl2 {
+  (s.xsl) (s.xsl s.tag2) e.attr = (s.xsl s.tag2) <Xsl3 e.attr>;
+  (s.xsl) e.1 = e.1;
+ }
+
+Xsl3 {
+  (e.attr1) e.attr2 = ( <Xsl4 e.attr1> ) <Xsl3 e.attr2>;
+   = ;
+ }
+
+Xsl4 {
+  s.attr e.1 = <Xsl5 s.attr e.1>;
+  e.1 = e.1;
+ }
+
+Xsl5 {
+  select e.1 = select <Test e.1>;
+  match  e.1 = match  <Test e.1>;
+  name   e.1 = name   <Test e.1>;
+
+  test e.1 '!=' e.2 = test ('\'' '!=' '\'') (<Test e.1>) (<Test e.2>); 
+  test e.1  '=' e.2 = test ('\'' '=' '\'') (<Test e.1>) (<Test e.2>); 
+  s.attr e.1 = s.attr '"'  <Codir e.1> '"' ;
+ }
+
+Test {
+  e.1 '/' e.2 = (<Test1 e.1>)  <Test e.2>;
+  = ;
+  e.1 = (<Test1 e.1>);
+ }
+
+Test1 {
+  'position()' = position '\'' '()' '\'' ;
+  'last()'     = last '\'' '()' '\'' ;
+   e.1 '[1]'   = <Test1 e.1> '\'' '[1]' '\'' ;
+   = ;
+  '.'  = '\'' '.' '\'' ;
+  '@' e.1     = '\'' '@' '\'' <Implode_Ext e.1>;
+  'xt:node-set(' e.1 ')' =   '"xt:node-set"' ( <Test1 e.1> );
+  '$' e.1 = '\'' '$' '\'' <Implode_Ext e.1>;
+
+   '\''  e.1 '\'' = text '"' <Codir e.1> '"';
+  '"' e.1 '"' = text '"' <Codir e.1> '"' ;
+  '1' = 1;
+  e.1  = <Implode_Ext e.1>;
+ }
+
+Rev {
+  s.a = <Implode <AAA00 <Upper <Explode_Ext s.a>>>>;
+ }
+
+AAA00 { 
+ e.1 '-'  e.2 =  e.1 '_' e.2; 
+ e.1 =  e.1; 
+ }
+
+* =============================================
+XRef5 {
+  (((xsl stylesheet) e.1) e.2)  =  <XRef5b <XRef5a ( ) ( ) e.2>>;
+  (((xsl transform)  e.1) e.2)  =  <XRef5b <XRef5a ( ) ( ) e.2>>;
+ }
+
+XRef5a {
+   (e.var) (e.templ) = (e.var) (e.templ);
+
+   (e.var) (e.templ) (((xsl variable) (name (e.name))) e.var1) e.xslt = 
+                <XRef5a (e.var ((e.name) e.var1) ) (e.templ) e.xslt>;
+
+   (e.var) (e.templ) (((xsl template)(match (e.match))) e.templ1) e.xslt =
+                <XRef5a (e.var) (e.templ ((e.match) e.templ1) ) e.xslt>;
+
+   (e.var) (e.templ) (((xsl template)(name (e.name))) e.templ1) e.xslt =
+                <XRef5a (e.var) (e.templ ((e.name) e.templ1) ) e.xslt>;
+
+   (e.var) (e.templ) (e.1) e.2 = <XRef5a (e.var) (e.templ) e.2>;
+ }
+
+XRef5b {
+   (e.var) (e.templ) = <XVar e.var> 
+                       <XTempl <YVar (<YVar1 e.var>) e.templ>>;
+ }
+
+XVar {
+  e.var = <Putout 2 'Variable_ {' >
+          <XVar1 e.var>
+          <Putout 2 '  s.a = ;' >
+          <Putout 2 ' }' >
+          <Putout 2 >;
+}
+
+XVar1 {
+    = ;
+   ((e.name) e.var) e.var1 = <Putout 2 >
+                             <Putout 2 ' ' e.name ' = <Const__ ' >
+                             <P e.var '>;'>
+                             <XVar1 e.var1>;
+ }
+
+XTempl {
+  e.templ = <Putout 2 'Template_ {' >
+            <XTempl1 e.templ>
+            <Putout 2 '  e.a = ;' >
+            <Putout 2 ' }' >
+            <Putout 2 >;
+}
+
+*  (((XSL PARAM )(NAME (TMS ))
+*                (SELECT (XT_NODE_SET ('$'TMSTATE ))))
+XTempl1 {
+    = ;
+   ((e.name) (((xsl param )(name (e.npar )) e.par)) e.templ) e.templ1 = 
+              <Putout 2 >
+              <Putout 2 ' ' e.name ' (e.' e.npar ') ='>
+              <P <ZVar ((e.npar)) e.templ> ';'>
+              <XTempl1 e.templ1>;
+
+   ((e.name) e.templ) e.templ1 = <Putout 2 >
+                                 <Putout 2 ' ' e.name ' ='>
+                                 <P e.templ ';'>
+                                 <XTempl1 e.templ1>;
+ }
+
+YVar1 {
+   = ;
+  ((e.name) e.var) e.var1 = (e.name) <YVar1 e.var1>;
+ }
+
+YVar {
+  (e.var) = ;
+  (e.var) e.3 (e.1) e.2 = <YVar (e.var) e.3>
+                         (<YVar (e.var) e.1>) 
+                          <YVar (e.var) e.2>;
+  (e.var1 (e.var2) e.var3) e.1 '\'' '$' '\'' e.var2 e.5 = 
+                <YVar (e.var1 (e.var2) e.var3) e.1>
+                '\'' '$' '\'' e.var2 '(<Variable_ ' e.var2 '>)'
+                <YVar (e.var1 (e.var2) e.var3) e.5>;
+  (e.var) e.1 = e.1;
+ }
+
+ZVar {
+  (e.var) = ;
+  (e.var) e.3 (e.1) e.2 = <ZVar (e.var) e.3>
+                         (<ZVar (e.var) e.1>) 
+                          <ZVar (e.var) e.2>;
+  (e.var1 (e.var2) e.var3) e.1 '\'' '$' '\'' e.var2 e.5 = 
+                <ZVar (e.var1 (e.var2) e.var3) e.1>
+                '\'' '$' '\'' e.var2 '(e.' e.var2 ')'
+                <ZVar (e.var1 (e.var2) e.var3) e.5>;
+  (e.var) e.1 = e.1;
+ }
+
+* ====================================================
+P {
+  e.1 ((e.2) e.3) e.4 = <P1 (e.1) (e.2) (e.3) (e.4)>;
+  e.1 = <Putout 2 e.1>;
+ }
+
+P1 {
+  (e.1) (e.2) ((Text e.3)) (e.5) =
+           <Putout 2 e.1 '((' e.2 ') '  '\"' <Codir e.3> '\"' ')' >
+           <P e.5>;
+  (e.1) (e.2) (s.text) (e.5) =
+           <Putout 2 e.1 '((' e.2 ') '  '"' <Codir <Explode_Ext s.text>> '"' ')' >
+           <P e.5>;
+  (e.1) (e.2) (e.3) (e.4) =
+           <Putout 2 e.1 '((' e.2 ')' >
+           <P e.3 ')' e.4 >;
+ }
+
+Codir {
+  = ;
+ '\n' e.1 = '\\n' <Codir e.1>;
+ '\r' e.1 = '\\r' <Codir e.1>;
+ '\t' e.1 = '\\t' <Codir e.1>;
+ '\'' e.1 = '\\\'' <Codir e.1>;
+ '\"' e.1 = '\\\"' <Codir e.1>;
+ s.a  e.1 =   s.a <Codir e.1>;
+ }
+* ====================================================
+*  End     End     End     End     End     End  
+* ====================================================

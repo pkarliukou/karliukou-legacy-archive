@@ -1,0 +1,29 @@
+* Gscp_2.ref  17.11.2000
+* A program-header to add to the Scp4's result.
+* Please, do not edit it. As well do not edit modules where that message appers.
+
+$EXTRN REF_XML ;
+$EXTRN DtdRef5, XmlRef5;
+$ENTRY GO { 
+ = <Open 'r' 3 <Arg 2>>
+   <Open 'w' 4 <Arg 3>>
+   <Open 'w' 5 <Arg 4>>
+   <TimeElapsed 0 >
+        <REF_XML 
+        <VT 
+        <XmlRef5 3 (<DtdRef5 (<Arg 1>)>) Word> <T 'parse xml'> >
+                                               <T 'transformation'> >
+                                               <T 'unparser'>  ;
+ }
+
+T {
+ e.1 = <Putout 5 (' ' <Step > ' ')
+                 ' ' <TimeElapsed > ' - ' e.1 >;
+ }
+*
+VT { 
+ ((Go ) e.1) = <Gmst1 e.1>;
+ }
+
+
+

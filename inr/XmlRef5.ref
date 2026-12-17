@@ -1,0 +1,326 @@
+* Alexandr Korlyukov.
+*  XmlRef5.ref  Parsing of a xml-document to a refal-expression.
+*        16.11.2000.
+*        24.12.2001.
+
+* Universal Parser from XML to рефал-5 
+*  
+* a Call of a function 
+*                       <XmlRef5 s.in t.PCDATA s.out> ,
+* where 
+*   s.in - number of input, and the file should be open, 
+*   t. PCDATA - or All - input of all data, 
+*               or Standart - input only of information data, 
+*                             consisting not only from ' ', '\n', '\t', '\r' 
+*               or (e.DTD) - input in according with DTD, 
+*   s.out - or Word - the data are injected as words refal, 
+*           or Text - data are injected as (Text e.text) 
+*
+* For example, let  file XML such 
+*<a>
+*<b>11</b>
+*<b>  </b>
+*</a>
+*
+*                    file DTD such 
+*<!ELEMENT a (b*) > 
+*<!ELEMENT b (#PCDATA) >
+*
+* Then, if t.PCDATA = All, the result of replacement will be 
+*          ((a) "\n" ((b) "11") "\n" ((b) "  ") "\n")
+*
+*       If t.PCDATA = Standart,     ((a) ((b) "11") ((b))) 
+*       if t.PCDATA = (e.DTD),      ((a) ((b) "11") ((b) "  "))
+
+
+***   $ENTRY    XmlRef5    REF_XML
+*   XmlRef5   - 
+*   REF_XML   -
+*============================================================
+
+$ENTRY XmlRef5 {
+    s.in t.PCDATA Word = <Word <Xml s.in t.PCDATA>>;
+    s.in t.PCDATA Text =       <Xml s.in t.PCDATA> ;
+ }
+
+Word {
+  = ;
+  (Text e.text)    e.xml2 = <Implode_Ext e.text>
+                            <Word e.xml2>;  
+  ((e.tag) e.xml1) e.xml2 = ((<WordTag e.tag>) <Word e.xml1>)
+                                     <Word e.xml2>;
+ }
+
+WordTag {
+  t.tag e.attr = t.tag <WordTag1 e.attr>;
+ }
+
+WordTag1 {
+  = ;
+ (s.name    ) e.attr = (s.name                  ) <WordTag1 e.attr>;
+ (s.name e.v) e.attr = (s.name <Implode_Ext e.v>) <WordTag1 e.attr>;
+ }
+
+Xml {
+  s.in All      = <Xml1 s.in>;
+  s.in Standart = <DelPC <Xml1 s.in>>;
+  s.in (e.dtd)  = <XParser (<Xml1 s.in>) (e.dtd)>;
+}
+
+Xml1 {
+ s.in =  <SparTag ( 5 ) <XmlInput s.in <Get s.in>>>;
+}
+
+XmlInput {
+  s.in e.1 0 e.2 = e.1 ;
+  s.in e.1       = e.1 '\n' <XmlInput s.in <Get s.in>>;
+ }
+
+/*--------------------------------------------------
+CanonXML    ::= Pi* Element Pi*
+Element     ::= ( Tag Child* )
+Child       ::= Text| Element | Pi 
+Tag         ::= (Name Attr*)
+Pi          ::= ("Pi" Name Char*)
+Attr        ::= (Name Char*)
+Text        ::= ("Text" Char*)
+Name        ::= LocName | (Prefix LocName) | ((Uri) LocName)
+LocName     ::= CompoundSymbol
+Prefix      ::= CompoundSymbol
+Uri         ::= CompoundSymbol
+Char        ::= (any character symbol)
+---------------------------------------------------- 
+*/
+
+* The function supposes that there are no syntax errors in the xml-document.
+SparTag {
+ ( 5 e.1) = <Top e.1>; 
+
+* A unclosed tag is encountered on the end. Close it.
+ ((e.1) e.2) = <SparTag (e.1 (e.2))>;
+
+*   - closing tag
+ ((e.1) (t.2 e.attr) e.a) ('/' t.2) e.3 = 
+            <SparTag (e.1 ((t.2 e.attr) e.a)) e.3>; 
+
+ ((e.1) (e.7) e.a) ('/' t.2) e.3 = 
+            <SparTag (e.1 ((e.7) e.a)) ('/' t.2) e.3>;
+
+ ( 5 e.1) ('/' t.2) e.3 = 
+            <Prout '     !!!  No open TAG !!!     '>
+            <SparTag ( 5 e.1
+            ('!!!!!!!!!!!!!!!!!!!!!!') ('/' t.2)) e.3>; 
+
+*   - opening tag
+ (e.1) (e.2) e.3 = <SparTag ((e.1) (e.2)) e.3>; 
+ (e.1) e.2 '<' e.3 = <SparTag (e.1 <PCdata e.2>) <Tag '<' e.3>>;
+ (e.1) e.2         = <SparTag (e.1  e.2 ) >;
+ }
+
+Top {
+ e.1 ((e.2) e.3) e.4 = ((e.2) e.3);
+}
+*********************************************************
+* Replacement <TAG ...> ... </TAG> with (TAG ...) ... (/TAG)
+* At present, the next tags are ignored:
+* Могут быть такие тэги:
+*       <!-- ... --> - comments,
+*       <! ....... > - DTD-elements,
+*       <? ...... ?> - these headres are unclosed always.
+Tag {
+    '<!--' e.2 '-->' e.3 = e.3;
+    '<!' e.2 '>'     e.3 = e.3;
+    '<?' e.2 '?>'    e.3 = e.3;
+    '<' e.2 '>'      e.3 = <Tag1 e.2> e.3;
+                     e.1 = e.1;
+ }
+
+* Transformation to standart
+
+Tag1 {
+  '/' e.1 = ('/' <Tag2 ( ) e.1> );
+  e.1 '/' = (    <Tag2 ( ) e.1> )
+            ('/' <Tag2 ( ) <DelProb e.1>> );
+  e.1     = (    <Tag2 ( )  e.1> );
+ }
+
+* Pick up of a tag-name.
+Tag2  {
+    (e.1) ' ' e.2  = <ImplodeTag1 e.1> <ImplodeTag2 <Del e.2>>;
+    (e.1) '\t' e.2 = <ImplodeTag1 e.1> <ImplodeTag2 <Del e.2>>;
+    (e.1) '\n' e.2 = <ImplodeTag1 e.1> <ImplodeTag2 <Del e.2>>;
+    (e.1) s.a e.2 = <Tag2 (e.1 s.a) e.2>;
+    (e.1)         = <ImplodeTag1 e.1>;
+ }
+
+ImplodeTag1 {
+    e.1 ':' e.2 = ( <Implode_Ext e.1> <Implode_Ext e.2> );
+    e.1 = <Implode_Ext e.1>;
+ }
+
+ImplodeTag2 {
+     e.1 '=' e.2 = <IT (e.1) <Del e.2>>;
+          = ;
+      e.1 = (e.1);
+ }
+
+IT {
+    (e.1) '\'' e.2 '\'' e.3 = (<ImplodeTag1 <Del e.1>> e.2)
+                               <ImplodeTag2 <Del e.3>>;
+    (e.1) '"' e.2 '"' e.3 = (<ImplodeTag1 <Del e.1>>  e.2)
+                             <ImplodeTag2 <Del e.3>>;
+ }
+
+*  Replacments,
+* Deleting blanks, tabulations and new-line characters
+DelProb {
+  e.1 ' ' e.2 = e.1;
+  e.1 = e.1;
+ }
+
+Del  {
+  ' ' e.1 = <Del e.1>;
+  e.1 ' ' = <Del e.1>;
+  '\n' e.1 = <Del e.1>;
+  e.1 '\n' = <Del e.1>;
+  '\t' e.1 = <Del e.1>;
+  e.1 '\t' = <Del e.1>;
+  '\r' e.1 = <Del e.1>;
+  e.1 '\r' = <Del e.1>;
+  e.1 = e.1;
+ }
+
+PCdata {
+  = ;
+  e.1 = (Text e.1);
+ }
+
+DelPC {
+  = ;
+  (Text e.text)    e.xml2 = <PC ( ) e.text>           <DelPC e.xml2>;  
+  ((t.tag) e.xml1) e.xml2 = ((t.tag) <DelPC e.xml1> ) <DelPC e.xml2>;
+ }
+
+PC {
+  (e.a) ' '  e.1 = <PC (e.a ' ' ) e.1>;
+  (e.a) '\n' e.1 = <PC (e.a '\n') e.1>;
+  (e.a) '\t' e.1 = <PC (e.a '\t') e.1>;
+  (e.a) '\r' e.1 = <PC (e.a '\r') e.1>;
+  (e.a) = ;
+  (e.a) e.1 = (Text e.a e.1);
+ }
+* ------------------------------------------------------
+XParser {
+  (((t.tag e.attr) e.xml)) (e.finite) = 
+                       <XParser1 ((t.tag e.attr) e.xml) (e.finite)>;
+ }
+
+XParser1 {
+  ((t.tag e.attr) e.xml) (e.f1 ((t.tag) (ATTLIST e.attl) e.f2) e.f3) =
+           ((t.tag <Attr (e.attl) (e.attr)> )
+             <XParser2 (Q1) (e.xml) (e.f2)
+                      (e.f1 ((t.tag) (ATTLIST e.attl) e.f2) e.f3)>
+            );
+
+  ((t.tag) e.xml) (e.f1 ((t.tag) e.f2) e.f3) =
+           ((t.tag) 
+             <XParser2 (Q1) (e.xml) (e.f2)
+                      (e.f1 ((t.tag) e.f2) e.f3)>
+            );        
+ }
+
+XParser2 {
+ (s.s) ((Text e.text1) (Text e.text2) e.xml) (e.f1) (e.finite) =
+        <XParser2 (s.s) ((Text e.text1 e.text2) e.xml) (e.f1) (e.finite)>;
+
+ (s.s) ((Text e.text) e.xml) (e.f1 (s.s PCDATA s.t) e.f2) (e.finite) =
+          (Text e.text) <XParser2 (s.t) (e.xml)
+                         (e.f1 (s.s PCDATA s.t) e.f2) (e.finite)>;
+
+ (s.s) ((Text e.text) e.xml) (e.f1) (e.finite) =
+           <XParser2 (s.s) (e.xml) (e.f1) (e.finite)>;
+
+ (s.s) (((s.tag e.attr) e.xml1) e.xml2) 
+               (e.f1 (s.s s.tag s.t) e.f2) (e.finite) =
+         <XParser1 ((s.tag e.attr) e.xml1) (e.finite)>
+         <XParser2 (s.t) (e.xml2) (e.f1 (s.s s.tag s.t) e.f2) (e.finite)>;
+
+  (s.s) ( ) (e.f1 (s.s EMPTY T) e.f2) (e.finite) = ;
+  (s.s) ( ) (e.f1 (s.s PCDATA s.t) e.f2) (e.finite) = (Text );
+  (s.s) ( ) (e.f1 (s.s EMPTY F) e.f2) (e.finite) = 
+          '****' (s.s) ( ) (e.f1 (s.s EMPTY F) e.f2) (e.finite) '****';
+ }
+
+Attr {
+  ((t.tag) e.1) (e.2 (t.tag e.t) e.3) = (t.tag e.t)
+                    <Attr (e.1) (e.2 e.3)>;
+  ((t.tag) e.1) (e.2 ) = (t.tag) <Attr (e.1) (e.2)>;
+  (e.1) (e.2) = e.1;
+ }
+*==================================================
+
+*==================================================
+*    Unparser from refal to XML
+*==================================================
+*  !!!  <Putout 4 ... > !!!
+
+$ENTRY REF_XML {
+  e.1 = <Putout 4 <Ref0 e.1>>;
+ }
+
+Ref0 {
+  = ;
+ (Text e.text) e.2 = e.text <Ref0 e.2>;
+ s.text e.2        = <PPP <Type s.text>> <Ref0 e.2>;
+ (e.xml1) e.xml2   = <Ref2 e.xml1> <Ref0 e.xml2>;
+ }
+
+PPP {
+  'W' s.2 s.text = <Explode_Ext s.text>;
+  s.1 s.2 s.text = s.text; 
+}
+
+* One Top of Trees
+Ref2 {
+   (t.tag) = '<' <Name t.tag> '/>' ;
+
+   (t.tag e.attr) = '<' <Name t.tag>  <Param e.attr> '/>' ;
+
+   (t.tag) e.xml = '<' <Name t.tag> '>'  <Ref0 e.xml>
+                   '</' <Name t.tag> '>' ;
+
+   (t.tag e.attr) e.xml = '<' <Name t.tag> <Param e.attr> '>'
+                          <Ref0 e.xml>
+                          '</' <Name t.tag> '>' ;
+ }
+
+*  Treatment of a tag-name.
+Name {
+  (s.a s.b) = <Explode_Ext s.a> ':' <Explode_Ext s.b>;
+  (s.a)     = <Explode_Ext s.a>;
+  s.a       = <Explode_Ext s.a>;
+ }
+
+*  Treatment of parametrs of a tag.
+Param {
+  (e.1) e.2 = ' ' <Param1 e.1> <Param e.2>;
+            = ;
+ }
+
+Param1 {
+   t.1 = <Name t.1>  '=\"\"' ;
+***???
+   t.1 s.2 = <Name t.1> '=' <Param2 <PPP <Type s.2>>>;
+   t.1 e.2 = <Name t.1> '=' <Param2 <Expl e.2>>;
+ }
+
+Expl {
+  = ;
+ s.a e.1 = <PPP <Type s.a>> <Expl e.1>;
+ (Text e.text) e.1 = e.text <Expl e.1>;
+ }
+
+Param2 {
+  e.1 '"' e.2 = '\'' e.1 '"' e.2 '\'' ;
+  e.1        = '"' e.1 '"' ;
+ }

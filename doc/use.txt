@@ -1,0 +1,273 @@
+USE.TXT 
+
+SPECIALISATION AND SUPERCOMPILATION OF AN XSLT-INTERPRETER:
+  -- WITH RESPECT TO AN INTERPRETER OF TURING MACHINE, 
+     THAT ITERPRETS A CONCRETE TURING MACHINE (DOUBLE INTERPRETATION);
+  -- WITH RESPECT TO OTHER XSLT-PROGRAMS;
+
+version 26.12.2001
+
+                        --   CONTENTS --
+                        
+
+                        --   CONTENTS --
+                        
+                 1. Glossary.
+                 2. Modus operandi.
+                 3. The variant of DTD.
+                 4. The fragmet of XSLT.
+                 5. A list of files.
+                 5. A list of used subdirectories.
+                 6. The examples.
+                 7. Other XSLT-iterpreters.
+
+************************** 1. GLOSSARY. ***********************************
+    XML   - eXtended Markup Language - a universal format of representation of data.  
+            See: http://www.w3.org/TR/1998/REC-xml-19980210 ,
+                 http://www.w3.org/XML/ ,
+                 http://www.xml.com/axml/testaxml.htm 
+    DTD   - Document Type Definition - puts syntactic restrictions 
+            on a document according to its usage. 
+    XSLT  - eXtended Style Language for Transformation of XML documents. 
+            See: http://www.w3.org/TR/1999/REC-xslt-19991116 ,
+                 http://www.w3.org/TR/xslt ,
+    VT    - an interpreter of an algoritmic full fragment the language XSLT written in Refal-5. 
+            It takes two files as input: a text in XSLT which defines a transformation, 
+            and  a text in XML that is to be transformed. 
+            The outcome of XSLT-INT is the transformed file.  
+            To put this as a formula: VT(transform.xsl , input)  =  output 
+
+******************** 2. MODUS OPERANDI. ***********************************
+
+    The goal of  Speedystyle is: for each given transform.xsl use the supercompiler 
+    to generate automatically  from XSLT-INT a program specialized for the transformation
+    transform.xsl. Like XSLT-INT itself, this program -- to be referred to as 
+    specprog.ref -- is written in Refal, but works, that is makes transformation 
+    transform.xsl on an arbitrary file input.xml, many times faster. 
+    DTD files are used in the process of supercompilation in order to avoid processing
+    of cases which are not allowed syntactically. 
+
+
+******************** 3. THE VARIANT OF THE LANGUAGE DTD. ******************
+ElementDec	::= <!ELEMENT Name ContentSpec >
+ContentSpec  ::= EMPTY | Children*
+Children ::= Choice | Seq
+Choice ::= (Cp OrCp* )
+Seq    ::= (Cp AndCp* )
+Cp     ::= #PCDATA | CpAlt*
+CpAlt  ::= Name | Choice | Seq
+OrCp   ::= |Cp                    /* Here the OR-sign | is not a meta-symbol */
+AndCp  ::= ,Cp
+
+AttlistDecl	::= <!ATTLIST Name AttDef* >
+AttlistDecl	-- can be encountered just one time.
+AttDef	::= Name AttType DefaultDecl
+AttType	::= CDATA
+DefaultDecl ::= #IMPLIED | IgnoredDecl
+IgnoredDecl - Any declaration. That is interpreted as #IMPLIED.
+
+EntityDecl	::= <!ENTITY % Name EntityValue >
+EntityValue 	::= Dquote PEReference* Dquote
+                  | Quote PEReference* Quote
+Dquote :: = "
+Quote :: = '
+PEReference ::= %Name ;
+
+******************** 4. THE FRAGMENT OF XSLT. *****************************
+    VT  - an interpreter of an algoritmic full fragment the language XSLT. 
+    The fragmet contains just the next sysnactic constructions: 
+
+<xsl:apply-templates  select = qexpression >
+</xsl:apply-templates>
+
+<xsl:call-template   name = NAME>  
+  <!-- Content: xsl:with-param? -->
+</xsl:call-template>
+
+<xsl:with-param name = NAME >
+  <!-- Content: template -->
+</xsl:with-param>
+
+<xsl:choose>
+  <!-- Content: (xsl:when+, xsl:otherwise?) -->
+</xsl:choose>
+
+<xsl:when   test = boolean-expression>
+  <!-- Content: template -->
+</xsl:when>
+
+<xsl:otherwise>
+  <!-- Content: template -->
+</xsl:otherwise>
+
+<xsl:copy-of select = qexpression />
+
+<xsl:element name = NAME >
+  <!-Content: template -->
+</xsl:element>
+
+<xsl:attribute name = NAME >
+  <!-- Content: template -->
+</xsl:attribute>
+
+<xsl:for-each   select = qexpression>
+  <!-- Content: template -->
+</xsl:for-each>
+
+<xsl:if   test = boolean-expression>
+  <!-- Content: template -->
+</xsl:if>
+
+<xsl:param   name = NAME >
+</xsl:param>
+
+<xsl:text >
+  <!-- Content: #PCDATA --> 
+</xsl:text>
+
+<xsl:value-of select = qexpression />
+
+, where
+qexpression ::= dquote expression dquote
+expression ::= expr || expr / expression || quote char-string quote
+expr ::=  xt:built-in( expr ) ||  $Name || @Name ||  dot
+built-in ::= node-set
+dquote ::= "
+quote ::= '
+dot ::= .
+Name ::= NAME
+qboolean-expression ::= dquote boolean-expression dquote
+boolean-expression ::= expression Boolean-operator expression
+boolean-operator ::= = || !=
+
+There is a built-in function xt:node-set . 
+That function is critical for repeated passages over data.
+
+********************* 5. LIST OF FILES. ***********************************
+       INSTALL.TXT -- documentation how to install, step by step.
+       README.TXT  -- documentation how to install, step by step.
+
+======== The demonstration consists of the following files: ===============
+
+    -1- VT.REF -- an interpreter of an algoritmic universal fragment of XSLT.
+                  Validation and transformation.
+    -2- DTD_REF.REF  -- a parser of Data Type Definions (module.dtd). 
+    -3- XML_REF.REF  -- a parser of XML-documents. 
+    -4- XSLT_REF.REF -- a parser of XSLTL-programs (module.xsl). 
+
+    -5- GMST.MST -- MST-scheme to supercompile the XSLT-interpreter.
+    -6- GREF.REF -- just an header for automatic generating of Refal-5 modules. 
+    -7- GSCP.REF -- just an header for automatic generating of Refal-5 modules. 
+    -8- GSCP_2.REF -- just an header for automatic generating of Refal-5 modules. 
+
+    -9- GTIME.REF -- speedup statistic. 
+
+    -10- USE.TXT -- this file.
+    (R5_RAB.REF, XXX.REF ) -- automatic generated modules.
+
+    WINDOWS> DEMO.BAT
+             Demonstration of the all examples.
+    WINDOWS> VT_SCP.BAT xml-name sufix 
+             Extension has to be omitted. 
+             Let us denote the concatenation xml-namesufix as result-name
+                    1. Testing before supercompilation.
+                                result\result-name\r_result-name.xml 
+                                    --- a result of the job of the xslt-interpreter;
+                                result\result-name\r_result-name.txt
+                                    --- run time statistic;
+                    2. First supercompilation.
+                                result\result-name\r_result-name.ref
+                                    --- a residual program;
+                    3. Testing after the first supercompilation.
+                                result\result-name\s_result-name.xml
+                                    --- a result of the job of the specialized version 
+                                        of the xslt-interpreter;
+                                result\result-name\s_result-name.txt
+                                    --- run time statistic;
+                    4. Second supercompilation.
+                                result\result-name\r_result-name_2.ref
+                                    --- a residual program;
+                    5. Testing after the second supercompilation.
+                                result\result-name\s_result-name_2.xml
+                                    --- a result of the job of the supercompiled version 
+                                        of the xslt-interpreter;
+                                result\result-name\s_result-name_2.txt
+                                    --- run time statistic;
+
+    WINDOWS> VT_SCP_ALL.BAT
+             Loop of VT_SCP.BAT over the all examples.
+
+    WINDOWS> VT_16.BAT xml-name sufix 
+             Extension has to be omitted. 
+             Let us denote the concatenation xml-namesufix16 as result-name .
+             Testing on result-name.xml .
+                    1. Testing before supercompilation.
+                                result\result-name\r_result-name.xml 
+                                    --- a result of the job of the xslt-interpreter;
+                                result\result-name\r_result-name.txt
+                                    --- run time statistic;
+                    2. Testing after the first supercompilation.
+                                result\result-name\s_result-name.xml
+                                    --- a result of the job of the specialized version 
+                                        of the xslt-interpreter;
+                                result\result-name\s_result-name.txt
+                                    --- run time statistic;
+                    3. Testing after the second supercompilation.
+                                result\result-name\s_result-name_2.xml
+                                    --- a result of the job of the supercompiled version 
+                                        of the xslt-interpreter;
+                                result\result-name\s_result-name_2.txt
+                                    --- run time statistic;
+
+    WINDOWS> VT_16_ALL.BAT
+                    --- loop of VT_16.BAT over the all examples.
+
+    WINDOWS> GTIME.BAT sufix
+                    --- speedup statistic for the testing of examplessufix.
+                        The result in vt_scp_allsufix.htm .
+
+    WINDOWS> REFCALL.BAT 
+                    -- compilation of the sources written in Refal-5.
+
+
+******************* 6. A LIST OF USED SUBDIRECTORIES. ***********************
+=============== The following subdirectories are used: ======================
+
+-1- INR -- sources of the XSLT-interpreter written in Refal5.
+-2- EXAMPLES  -- XML, DTD, XSLT - sources.
+-3- RESULT -- results of interpretation and supercompilation.
+              There is a subdirectory for each example.   
+              The directory is created automaticaly. 
+-4- DOC -- documentation.
+-5- MT_in_REFAL5 -- sources of a Turing machine interpreter written in Refal5.
+
+************************* 7. THE EXAMPLES. ***********************************
+=============== To transform the next examples/demo. =========================
+
+******************************************************************************
+A strategy for all examples has to be:
+$ENTRY Simplify { = Yes; }
+$ENTRY Transient { = No; }
+$ENTRY Strategy { = Lazy; }
+******************************************************************************
+See description of the examples in the paper
+ "Supercompilation of double interpretation.
+ (How one hour of the machine's time can be turned to one second)"
+ By Aliaksandr Karliukou (Alexandr Korlyukov) and Andrei P. Nemytykh
+
+ and in the cooments in the sources.
+
+********************** 7. OTHER XSLT-ITERPRETERS. ***************************
+
+    James Clark's interpreter ( http://www.jclark.com/xml/ ) 
+    If you have installed the XSLT interpreter, then you can test our examples:
+
+    WINDOWS> XT.BAT xml-name xslt-name
+             Extensions have to be omitted. 
+                    -- interpreting of xslt-name.xsl on xml-namexslt-name16.xml .
+    WINDOWS> XTALL.BAT 
+                    -- loop of XT.BAT over the all examples.
+
+
+================================== The End. =================================
+

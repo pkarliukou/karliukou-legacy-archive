@@ -1,0 +1,128 @@
+
+
+Start: Thu Dec 17 04:17:44 2026
+
+65851 
+* Function F59 was built from a stack: 
+* <Search_30 ((moveleft s.116 )((moveleft Q Q moveleft left )(moveleft B Q start right )))> <-h.0 ; <Turing1_61 h.0 (e.101 )(s.116 )(Q e.104 )> <-h.0 ; <Turing_30 ((start B B stop right )(start Q Q start right )(start P Q moveleft left )(moveleft Q Q moveleft left )(moveleft B Q start right ))h.0 > <-h.0 ; h.0 <-e.out ; 
+* InputFormat: <F59 s.116 e.101 e.104 >
+* OutputFormat: e.out <- e.out
+F59 { 
+    +  s.116 -> Q ;  
+:{ 
+    +  e.101 -> [];  
+:{ 
+    +  e.104 -> [];  (Q Q Q B )(B )()<- e.out ; 
+    +  e.104 -> s.119 e.104 ;  {Q Q Q <-e.101 ; s.119 <-s.103 ; e.104 <-e.104 ; } <F6 e.101 , s.103 , e.104 >  <- e.out ; 
+}; 
+
+    +  e.101 -> e.101 s.118 ;  {e.101 <-e.101 ; Q e.104 <-e.104 ; s.118 <-s.116 ; } <F59 e.101 , e.104 , s.116 >  <- e.out ; 
+}; 
+
+    +  s.116 -> B ;  
+:{ 
+    +  e.104 -> [];  (e.101 Q Q B )(B )()<- e.out ; 
+    +  e.104 -> s.123 e.104 ;  {e.101 Q Q <-e.101 ; s.123 <-s.103 ; e.104 <-e.104 ; } <F6 e.101 , s.103 , e.104 >  <- e.out ; 
+}; 
+
+} 
+
+
+71180 
+* Function F6 was built from a stack: 
+* <Search_30 ((start s.103 )((start B B stop right )(start Q Q start right )(start P Q moveleft left )(moveleft Q Q moveleft left )(moveleft B Q start right )))> <-h.0 ; <Turing1_61 h.0 (e.101 )(s.103 )(e.104 )> <-h.0 ; <Turing_30 ((start B B stop right )(start Q Q start right )(start P Q moveleft left )(moveleft Q Q moveleft left )(moveleft B Q start right ))h.0 > <-h.0 ; h.0 <-e.out ; 
+* InputFormat: <F6 s.103 e.101 e.104 >
+* OutputFormat: e.out <- e.out
+F6 { 
+    +  s.103 -> B ;  
+:{ 
+    +  e.104 -> [];  (e.101 B )(B )()<- e.out ; 
+    +  e.104 -> s.105 e.104 ;  (e.101 B )(s.105 )(e.104 )<- e.out ; 
+}; 
+
+    +  
+:{ 
+    +  s.103 -> Q ;  
+:{ 
+    +  e.104 -> [];  (e.101 Q B )(B )()<- e.out ; 
+    +  e.104 -> s.109 e.104 ;  {e.101 Q <-e.101 ; s.109 <-s.103 ; e.104 <-e.104 ; } <F6 e.101 , s.103 , e.104 >  <- e.out ; 
+}; 
+
+    +  s.103 -> P ;  
+:{ 
+    +  e.101 -> [];  
+:{ 
+    +  e.104 -> [];  (Q Q B )(B )()<- e.out ; 
+    +  e.104 -> s.117 e.104 ;  {Q Q <-e.101 ; s.117 <-s.103 ; e.104 <-e.104 ; } <F6 e.101 , s.103 , e.104 >  <- e.out ; 
+}; 
+
+    +  e.101 -> e.101 s.116 ;  {e.101 <-e.101 ; e.104 <-e.104 ; s.116 <-s.116 ; } <F59 e.101 , e.104 , s.116 >  <- e.out ; 
+}; 
+
+}; 
+
+} 
+
+The top of a whole subgraph was built:
+e.41 -> (e.101 )(s.103 )(e.104 );  {e.101 <-e.101 ; s.103 <-s.103 ; e.104 <-e.104 ; } <F6 e.101 , s.103 , e.104 >  <- e.out ; 
+Content: F59 F6 GRAPH 
+
+* Format: <GRAPH1 > <- { e.out }
+GRAPH1 { 
+e.41 -> (e.101 )(s.103 )(e.104 );  {e.101 <-e.101 ; s.103 <-s.103 ; e.104 <-e.104 ; } <F6 e.101 , s.103 , e.104 >  <- e.133 ; {e.133 <-e.out ; } /* output */}
+
+* Format: <F59 e.101 e.104 s.116 > <- { e.out }
+F59 { 
+    +  s.116 -> Q ;  
+:{ 
+    +  e.101 -> [];  
+:{ 
+    +  e.104 -> [];  {(Q Q Q B )(B )()<-e.out ; } /* output */
+    +  e.104 -> s.119 e.104 ;  {Q Q Q <-e.101 ; s.119 <-s.103 ; e.104 <-e.104 ; } <F6 e.101 , s.103 , e.104 >  <- e.127 ; {e.127 <-e.out ; } /* output */
+}; 
+
+    +  e.101 -> e.101 s.118 ;  {e.101 <-e.101 ; Q e.104 <-e.104 ; s.118 <-s.116 ; } <F59 e.101 , e.104 , s.116 >  <- e.128 ; {e.128 <-e.out ; } /* output */
+}; 
+
+    +  s.116 -> B ;  
+:{ 
+    +  e.104 -> [];  {(e.101 Q Q B )(B )()<-e.out ; } /* output */
+    +  e.104 -> s.123 e.104 ;  {e.101 Q Q <-e.101 ; s.123 <-s.103 ; e.104 <-e.104 ; } <F6 e.101 , s.103 , e.104 >  <- e.129 ; {e.129 <-e.out ; } /* output */
+}; 
+
+}
+
+* Format: <F6 e.101 s.103 e.104 > <- { e.out }
+F6 { 
+    +  s.103 -> B ;  
+:{ 
+    +  e.104 -> [];  {(e.101 B )(B )()<-e.out ; } /* output */
+    +  e.104 -> s.105 e.104 ;  {(e.101 B )(s.105 )(e.104 )<-e.out ; } /* output */
+}; 
+
+    +  
+:{ 
+    +  s.103 -> Q ;  
+:{ 
+    +  e.104 -> [];  {(e.101 Q B )(B )()<-e.out ; } /* output */
+    +  e.104 -> s.109 e.104 ;  {e.101 Q <-e.101 ; s.109 <-s.103 ; e.104 <-e.104 ; } <F6 e.101 , s.103 , e.104 >  <- e.130 ; {e.130 <-e.out ; } /* output */
+}; 
+
+    +  s.103 -> P ;  
+:{ 
+    +  e.101 -> [];  
+:{ 
+    +  e.104 -> [];  {(Q Q B )(B )()<-e.out ; } /* output */
+    +  e.104 -> s.117 e.104 ;  {Q Q <-e.101 ; s.117 <-s.103 ; e.104 <-e.104 ; } <F6 e.101 , s.103 , e.104 >  <- e.131 ; {e.131 <-e.out ; } /* output */
+}; 
+
+    +  e.101 -> e.101 s.116 ;  {e.101 <-e.101 ; e.104 <-e.104 ; s.116 <-s.116 ; } <F59 e.101 , e.104 , s.116 >  <- e.132 ; {e.132 <-e.out ; } /* output */
+}; 
+
+}; 
+
+}
+Finish: Thu Dec 17 04:17:44 2026
+Please, type _g_ if prompted _TRACE>_.
+ ------------------------------ scp4 turing
+

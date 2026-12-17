@@ -1,0 +1,3 @@
+( 6324  ) 0.040 - parse xml
+( 16744  ) 0.351 - transformation
+( 17539  ) 0.351 - unparser

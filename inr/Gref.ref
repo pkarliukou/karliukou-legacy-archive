@@ -1,0 +1,39 @@
+* Gref.ref (VT.ref)          17.11.2000
+* A program-header for VT.ref.  
+*
+*  Interpretation of XSLT
+*  Transformation + Validation
+*
+* 
+$EXTRN REF_XML ;
+$EXTRN DtdRef5, XmlRef5;
+
+$ENTRY GO { 
+   = <Start (<Arg 1>) (<Arg 2>)>;
+  }
+
+Start {
+  (e.NameDTD) (e.NameXML) =
+     <Open 'r' 3 e.NameXML>
+     <Open 'w' 4 <Arg 3>>
+     <Open 'w' 5 <Arg 4>>
+     <TimeElapsed 0 >
+     <REF_XML 
+     <VT
+     <XmlRef5 3 (<DtdRef5 (<Arg 1>)>) Word> <T 'parser xml'> >
+                                            <T 'transformation'> >
+                                            <T 'unparser'> ;
+  }
+
+T {
+ e.Text = <Putout 5 (' ' <Step > ' ')
+                    ' ' <TimeElapsed > ' - ' e.Text >;
+ }
+*
+*
+
+
+
+
+
+

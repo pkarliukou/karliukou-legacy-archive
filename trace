@@ -1,0 +1,282 @@
+Start: Thu Dec 17 04:08:06 2026
+109421 Gener
+203833 Gener
+300497 Gener
+2213593 Gener
+
+4291373 
+* Function F537 was built from a stack: 
+* <S18_f ((e.364 )(e.365 )()s.366 )> <-h.0 ; <S10_f ((((RightTape )((Nod )((Cell )<S20_f (((RightTape )((Nod )((Cell )<S20_f (((RightTape )((Nod )e.367 )e.368 ))()Q > )((Nod )e.367 ))))()Q > )((Nod )((Cell )<S20_f (((RightTape )((Nod )e.367 )e.368 ))()Q > )((Nod )e.367 )))))()(((Nod )h.0 ))(Q )(moveleft )left )> <-h.0 ; <S3_7 ((((Instruction (CurrState start )(CurrSymb B )(NextSymb B )(NextState stop )(Movement right ))((Instruction (CurrState start )(CurrSymb Q )(NextSymb Q )(NextState start )(Movement right ))((Instruction (CurrState start )(CurrSymb P )(NextSymb Q )(NextState moveleft )(Movement left ))((Instruction (CurrState moveleft )(CurrSymb Q )(NextSymb Q )(NextState moveleft )(Movement left ))((Instruction (CurrState moveleft )(CurrSymb B )(NextSymb Q )(NextState start )(Movement right )))))))h.0 )()TMState )> <-h.0 ; h.0 <-e.out ; 
+* InputFormat: <F537 e.364 e.365 s.366 e.367 e.368 >
+* OutputFormat: e.out <- e.out
+F537 { 
+    +  e.364 -> [];  s.366 -> N ;  e.367 -> ((s.377 )e.375 )e.367 ;  
+:{ 
+    +  e.367 -> [];  s.377 -> N ;  ((tm )((LeftTape )((Nod )((Cell )B )((Nod )((Cell )Q )((Nod )((Cell )Q )((Nod )((Cell )Q )((Nod )((Cell )Q )((Nod )((Cell )B )((Nod )((N ))))))))))((Symbol )B )((RightTape )((Nod )((Cell )B )((Nod )((Cell )B )((Nod )((N )))))))<- e.out ; 
+    +  e.367 -> ((Nod )((s.411 )e.409 )e.378 );  e.375 -> s.390 ;  s.377 -> Cell ;  {e.378 <-e.378 ; e.409 <-e.399 ; s.411 <-s.401 ; } {
+:{ 
+    +  e.378 -> [];  s.401 -> N ;  ((Cell )B )((Nod )((Cell )B )((Nod )((N ))))<- e.out ; 
+    +  e.378 -> ((Nod )e.402 );  s.401 -> Cell ;  ((Cell )e.399 )((Nod )e.402 )<- e.out ; 
+}; 
+} <- {e.406 e.407 };
+* OutputFormat of the preceding block: ((Cell )e.406 )((Nod )e.407 )<- e.out
+{((Nod )((Cell )e.406 )((Nod )e.407 ))<-e.244 ; Q <-e.245 ; Q <-e.246 ; Cell <-s.247.inf ; Q <-e.248 ; ((Nod )((Cell )Q )((Nod )((Cell )B )((Nod )((N )))))<-e.249 ; s.390 <-s.250 ; } <F189 e.244 , e.245 , e.246 , s.247.inf , e.248 , e.249 , s.250 >  <- e.out ; 
+}; 
+
+    +  e.364 -> ((Nod )e.373 );  e.365 -> s.412 ;  s.366 -> Cell ;  
+:{ 
+    +  e.373 -> ((s.415 )e.413 )e.373 ;  s.412 -> Q ;  {e.373 <-e.364 ; e.413 <-e.365 ; s.415 <-s.366 ; ((Cell )Q )((Nod )e.367 )<-e.367 ; [] <-e.368 ; } <F537 e.364 , e.365 , s.366 , e.367 , e.368 >  <- e.out ; 
+    +  e.367 -> ((s.421 )e.419 )e.367 ;  s.412 -> B ;  
+:{ 
+    +  e.367 -> [];  e.373 -> ((s.446 )e.444 )e.373 ;  s.421 -> N ;  {e.368 <-e.368 ; e.373 <-e.373 ; e.419 <-e.419 ; e.444 <-e.432 ; s.446 <-s.434 ; } {
+:{ 
+    +  e.373 -> [];  s.434 -> N ;  ((Cell )B )((Nod )((Cell )B )((Nod )((N ))))<- e.out ; 
+    +  e.373 -> ((Nod )e.435 );  s.434 -> Cell ;  ((Cell )e.432 )((Nod )e.435 )<- e.out ; 
+}; 
+} <- {e.439 e.440 };
+* OutputFormat of the preceding block: ((Cell )e.439 )((Nod )e.440 )<- e.out
+((tm )((LeftTape )((Nod )((Cell )B )((Nod )((Cell )Q )((Nod )((Cell )Q )((Nod )((Cell )Q )((Nod )((Cell )Q )((Nod )((Cell )e.439 )((Nod )e.440 ))))))))((Symbol )B )((RightTape )((Nod )((Cell )B )((Nod )((Cell )B )((Nod )((N )))))))<- e.out ; 
+    +  e.367 -> ((Nod )((s.482 )e.480 )e.422 );  e.373 -> ((s.469 )e.467 )e.373 ;  e.419 -> s.447 ;  s.421 -> Cell ;  {e.368 <-e.368 ; e.373 <-e.373 ; ((s.482 )e.480 )e.422 <-e.422 ; s.447 <-s.447 ; e.467 <-e.454 ; s.469 <-s.456 ; } {
+:{ 
+    +  e.373 -> [];  s.456 -> N ;  ((Cell )B )((Nod )((Cell )B )((Nod )((N ))))<- e.out ; 
+    +  e.373 -> ((Nod )e.457 );  s.456 -> Cell ;  ((Cell )e.454 )((Nod )e.457 )<- e.out ; 
+}; 
+} <- {e.461 e.462 };
+* OutputFormat of the preceding block: ((Cell )e.461 )((Nod )e.462 )<- e.out
+{e.422 <-e.422 ; e.480 <-e.470 ; s.482 <-s.472 ; } {
+:{ 
+    +  e.422 -> [];  s.472 -> N ;  ((Cell )B )((Nod )((Cell )B )((Nod )((N ))))<- e.out ; 
+    +  e.422 -> ((Nod )e.473 );  s.472 -> Cell ;  ((Cell )e.470 )((Nod )e.473 )<- e.out ; 
+}; 
+} <- {e.477 e.478 };
+* OutputFormat of the preceding block: ((Cell )e.477 )((Nod )e.478 )<- e.out
+{((Nod )((Cell )e.477 )((Nod )e.478 ))<-e.244 ; Q <-e.245 ; Q <-e.246 ; Cell <-s.247.inf ; Q <-e.248 ; ((Nod )((Cell )Q )((Nod )((Cell )e.461 )((Nod )e.462 )))<-e.249 ; s.447 <-s.250 ; } <F189 e.244 , e.245 , e.246 , s.247.inf , e.248 , e.249 , s.250 >  <- e.out ; 
+}; 
+
+}; 
+
+} 
+
+4673201 Gener
+
+5711196 
+* Function F1288 was built from a stack: 
+* <S8_7 ((((LeftTape )((Nod )<S17_f (((RightTape )((Nod )((Cell )<S20_f (((RightTape )((Nod )e.621 )e.552 ))()Q > )((Nod )e.621 ))))()(<F145_v Nod ()Nod e.555 > )()Cell > ))((Symbol )s.624 )((RightTape )((Nod )((Cell )<S20_f (((RightTape )((Nod )((Cell )<S20_f (((RightTape )((Nod )e.621 )e.552 ))()Q > )((Nod )e.621 ))))()Q > )((Nod )((Cell )<S20_f (((RightTape )((Nod )e.621 )e.552 ))()Q > )((Nod )e.621 )))))(((Instruction (CurrState moveleft )(CurrSymb B )(NextSymb Q )(NextState start )(Movement right ))))((NextSymb Q )(NextState moveleft )(Movement left ))moveleft Q )> <-h.0 ; <S3_7 ((((Instruction (CurrState start )(CurrSymb B )(NextSymb B )(NextState stop )(Movement right ))((Instruction (CurrState start )(CurrSymb Q )(NextSymb Q )(NextState start )(Movement right ))((Instruction (CurrState start )(CurrSymb P )(NextSymb Q )(NextState moveleft )(Movement left ))((Instruction (CurrState moveleft )(CurrSymb Q )(NextSymb Q )(NextState moveleft )(Movement left ))((Instruction (CurrState moveleft )(CurrSymb B )(NextSymb Q )(NextState start )(Movement right )))))))h.0 )()TMState )> <-h.0 ; h.0 <-e.out ; 
+* InputFormat: <F1288 e.621 e.552 e.555 s.624 >
+* OutputFormat: e.out <- e.out
+F1288 { 
+    +  e.555 -> ((s.627 )e.625 )e.555 ;  s.624 -> Q ;  
+:{ 
+    +  e.555 -> [];  e.621 -> ((s.632 )e.630 )e.621 ;  s.627 -> N ;  
+:{ 
+    +  e.621 -> [];  s.632 -> N ;  ((tm )((LeftTape )((Nod )((Cell )B )((Nod )((Cell )Q )((Nod )((Cell )Q )((Nod )((Cell )Q )((Nod )((Cell )Q )((Nod )((Cell )B )((Nod )((N ))))))))))((Symbol )B )((RightTape )((Nod )((Cell )B )((Nod )((Cell )B )((Nod )((N )))))))<- e.out ; 
+    +  e.621 -> ((Nod )((s.666 )e.664 )e.633 );  e.630 -> s.645 ;  s.632 -> Cell ;  {e.633 <-e.633 ; e.664 <-e.654 ; s.666 <-s.656 ; } {
+:{ 
+    +  e.633 -> [];  s.656 -> N ;  ((Cell )B )((Nod )((Cell )B )((Nod )((N ))))<- e.out ; 
+    +  e.633 -> ((Nod )e.657 );  s.656 -> Cell ;  ((Cell )e.654 )((Nod )e.657 )<- e.out ; 
+}; 
+} <- {e.661 e.662 };
+* OutputFormat of the preceding block: ((Cell )e.661 )((Nod )e.662 )<- e.out
+{((Nod )((Cell )e.661 )((Nod )e.662 ))<-e.552 ; Q <-e.553 ; Q <-e.554 ; ((Cell )Q )((Nod )((Cell )Q )((Nod )((Cell )B )((Nod )((N )))))<-e.555 ; s.645 <-s.556 ; } <F1160 e.552 , e.553 , e.554 , e.555 , s.556 >  <- e.out ; 
+}; 
+
+    +  e.555 -> ((Nod )e.628 );  e.625 -> s.667 ;  s.627 -> Cell ;  {[] <-e.552 ; e.628 <-e.555 ; ((Cell )Q )((Nod )e.621 )<-e.621 ; s.667 <-s.624 ; } <F1288 e.552 , e.555 , e.621 , s.624 >  <- e.out ; 
+}; 
+
+    +  e.621 -> ((s.671 )e.669 )e.621 ;  s.624 -> B ;  
+:{ 
+    +  e.555 -> ((s.695 )e.693 )e.555 ;  e.621 -> [];  s.671 -> N ;  {e.552 <-e.552 ; e.555 <-e.555 ; e.669 <-e.669 ; e.693 <-e.681 ; s.695 <-s.683 ; } {
+:{ 
+    +  e.555 -> [];  s.683 -> N ;  ((Cell )B )((Nod )((Cell )B )((Nod )((N ))))<- e.out ; 
+    +  e.555 -> ((Nod )e.684 );  s.683 -> Cell ;  ((Cell )e.681 )((Nod )e.684 )<- e.out ; 
+}; 
+} <- {e.688 e.689 };
+* OutputFormat of the preceding block: ((Cell )e.688 )((Nod )e.689 )<- e.out
+((tm )((LeftTape )((Nod )((Cell )B )((Nod )((Cell )Q )((Nod )((Cell )Q )((Nod )((Cell )Q )((Nod )((Cell )e.688 )((Nod )e.689 )))))))((Symbol )B )((RightTape )((Nod )((Cell )B )((Nod )((Cell )B )((Nod )((N )))))))<- e.out ; 
+    +  e.555 -> ((s.717 )e.715 )e.555 ;  e.621 -> ((Nod )((s.730 )e.728 )e.672 );  e.669 -> s.696 ;  s.671 -> Cell ;  {e.552 <-e.552 ; e.555 <-e.555 ; ((s.730 )e.728 )e.672 <-e.672 ; s.696 <-s.696 ; e.715 <-e.702 ; s.717 <-s.704 ; } {
+:{ 
+    +  e.555 -> [];  s.704 -> N ;  ((Cell )B )((Nod )((Cell )B )((Nod )((N ))))<- e.out ; 
+    +  e.555 -> ((Nod )e.705 );  s.704 -> Cell ;  ((Cell )e.702 )((Nod )e.705 )<- e.out ; 
+}; 
+} <- {e.709 e.710 };
+* OutputFormat of the preceding block: ((Cell )e.709 )((Nod )e.710 )<- e.out
+{e.672 <-e.672 ; e.728 <-e.718 ; s.730 <-s.720 ; } {
+:{ 
+    +  e.672 -> [];  s.720 -> N ;  ((Cell )B )((Nod )((Cell )B )((Nod )((N ))))<- e.out ; 
+    +  e.672 -> ((Nod )e.721 );  s.720 -> Cell ;  ((Cell )e.718 )((Nod )e.721 )<- e.out ; 
+}; 
+} <- {e.725 e.726 };
+* OutputFormat of the preceding block: ((Cell )e.725 )((Nod )e.726 )<- e.out
+{((Nod )((Cell )e.725 )((Nod )e.726 ))<-e.552 ; Q <-e.553 ; Q <-e.554 ; ((Cell )Q )((Nod )((Cell )e.709 )((Nod )e.710 ))<-e.555 ; s.696 <-s.556 ; } <F1160 e.552 , e.553 , e.554 , e.555 , s.556 >  <- e.out ; 
+}; 
+
+} 
+
+
+5956572 
+* Function F1160 was built from a stack: 
+* <S8_7 ((((LeftTape )((Nod )((Cell )e.553 )((Nod )((Cell )e.554 )((Nod )e.555 ))))((Symbol )s.556 )((RightTape )e.552 ))(((Instruction (CurrState start )(CurrSymb Q )(NextSymb Q )(NextState start )(Movement right ))((Instruction (CurrState start )(CurrSymb P )(NextSymb Q )(NextState moveleft )(Movement left ))((Instruction (CurrState moveleft )(CurrSymb Q )(NextSymb Q )(NextState moveleft )(Movement left ))((Instruction (CurrState moveleft )(CurrSymb B )(NextSymb Q )(NextState start )(Movement right )))))))((NextSymb B )(NextState stop )(Movement right ))start B )> <-h.0 ; <S3_7 ((((Instruction (CurrState start )(CurrSymb B )(NextSymb B )(NextState stop )(Movement right ))((Instruction (CurrState start )(CurrSymb Q )(NextSymb Q )(NextState start )(Movement right ))((Instruction (CurrState start )(CurrSymb P )(NextSymb Q )(NextState moveleft )(Movement left ))((Instruction (CurrState moveleft )(CurrSymb Q )(NextSymb Q )(NextState moveleft )(Movement left ))((Instruction (CurrState moveleft )(CurrSymb B )(NextSymb Q )(NextState start )(Movement right )))))))h.0 )()TMState )> <-h.0 ; h.0 <-e.out ; 
+* InputFormat: <F1160 e.552 e.553 e.554 e.555 s.556 >
+* OutputFormat: e.out <- e.out
+F1160 { 
+    +  e.552 -> ((Nod )((s.561 )e.559 )e.557 );  s.556 -> B ;  {e.557 <-e.557 ; e.559 <-e.559 ; s.561 <-s.561 ; } {
+:{ 
+    +  e.557 -> [];  s.561 -> N ;  [] <- e.out ; 
+    +  e.559 -> s.567 ;  s.561 -> Cell ;  s.567 <- e.out ; 
+}; 
+} <- {e.568 };
+* OutputFormat of the preceding block: e.568 <- e.out
+
+:{ 
+    +  e.557 -> [];  s.561 -> N ;  {e.553 <-e.553 ; e.554 <-e.554 ; e.555 <-e.555 ; e.568 <-e.568 ; } {((tm )((LeftTape )((Nod )((Cell )B )((Nod )((Cell )e.553 )((Nod )((Cell )e.554 )((Nod )e.555 )))))((Symbol )e.568 )((RightTape )((Nod ))))<- e.out ; } <- {e.out };
+* OutputFormat of the preceding block: e.out <- e.out
+
+    +  e.557 -> ((Nod )((s.577 )e.575 )e.573 );  s.561 -> Cell ;  
+:{ 
+    +  e.573 -> [];  s.577 -> N ;  {e.553 <-e.553 ; e.554 <-e.554 ; e.555 <-e.555 ; e.568 <-e.568 ; } {((tm )((LeftTape )((Nod )((Cell )B )((Nod )((Cell )e.553 )((Nod )((Cell )e.554 )((Nod )e.555 )))))((Symbol )e.568 )((RightTape )((Nod )((Cell )B )((Nod )((Cell )B )((Nod )((N )))))))<- e.out ; } <- {e.out };
+* OutputFormat of the preceding block: e.out <- e.out
+
+    +  e.573 -> ((Nod )e.578 );  s.577 -> Cell ;  {e.553 <-e.553 ; e.554 <-e.554 ; e.555 <-e.555 ; e.568 <-e.568 ; e.575 <-e.575 ; e.578 <-e.578 ; } {((tm )((LeftTape )((Nod )((Cell )B )((Nod )((Cell )e.553 )((Nod )((Cell )e.554 )((Nod )e.555 )))))((Symbol )e.568 )((RightTape )((Nod )((Cell )e.575 )((Nod )e.578 ))))<- e.out ; } <- {e.out };
+* OutputFormat of the preceding block: e.out <- e.out
+
+}; 
+
+}; 
+
+    +  
+:{ 
+    +  e.552 -> ((Nod )((Cell )s.596 )((Nod )((s.615 )e.613 )e.611 ));  s.556 -> Q ;  {e.611 <-e.599 ; e.613 <-e.601 ; s.615 <-s.603 ; } {
+:{ 
+    +  e.599 -> [];  s.603 -> N ;  ((Cell )B )((Nod )((Cell )B )((Nod )((N ))))<- e.out ; 
+    +  e.599 -> ((Nod )e.604 );  s.603 -> Cell ;  ((Cell )e.601 )((Nod )e.604 )<- e.out ; 
+}; 
+} <- {e.608 e.609 };
+* OutputFormat of the preceding block: ((Cell )e.608 )((Nod )e.609 )<- e.out
+{((Nod )((Cell )e.608 )((Nod )e.609 ))<-e.552 ; Q <-e.553 ; e.553 <-e.554 ; ((Cell )e.554 )((Nod )e.555 )<-e.555 ; s.596 <-s.556 ; } <F1160 e.552 , e.553 , e.554 , e.555 , s.556 >  <- e.out ; 
+    +  e.552 -> ((Nod )e.621 )e.552 ;  e.553 -> s.623 ;  s.556 -> P ;  
+:{ 
+    +  e.554 -> s.624 ;  s.623 -> Q ;  {e.552 <-e.552 ; e.555 <-e.555 ; e.621 <-e.621 ; s.624 <-s.624 ; } <F1288 e.552 , e.555 , e.621 , s.624 >  <- e.out ; 
+    +  e.621 -> ((s.733 )e.731 )e.621 ;  s.623 -> B ;  
+:{ 
+    +  e.621 -> [];  s.733 -> N ;  ((tm )((LeftTape )((Nod )((Cell )B )((Nod )((Cell )Q )((Nod )((Cell )Q )((Nod )((Cell )e.554 )((Nod )e.555 ))))))((Symbol )B )((RightTape )((Nod )((Cell )B )((Nod )((Cell )B )((Nod )((N )))))))<- e.out ; 
+    +  e.621 -> ((Nod )((s.763 )e.761 )e.734 );  e.731 -> s.744 ;  s.733 -> Cell ;  {e.734 <-e.734 ; e.761 <-e.751 ; s.763 <-s.753 ; } {
+:{ 
+    +  e.734 -> [];  s.753 -> N ;  ((Cell )B )((Nod )((Cell )B )((Nod )((N ))))<- e.out ; 
+    +  e.734 -> ((Nod )e.754 );  s.753 -> Cell ;  ((Cell )e.751 )((Nod )e.754 )<- e.out ; 
+}; 
+} <- {e.758 e.759 };
+* OutputFormat of the preceding block: ((Cell )e.758 )((Nod )e.759 )<- e.out
+{((Nod )((Cell )e.758 )((Nod )e.759 ))<-e.552 ; Q <-e.553 ; Q <-e.554 ; ((Cell )e.554 )((Nod )e.555 )<-e.555 ; s.744 <-s.556 ; } <F1160 e.552 , e.553 , e.554 , e.555 , s.556 >  <- e.out ; 
+}; 
+
+}; 
+
+}; 
+
+} 
+
+The top of a whole subgraph was built:
+e.1 -> ((Symbol )s.110 )((RightTape )e.104 )e.1 ;  {e.104 <-e.552 ; B <-e.553 ; B <-e.554 ; ((N ))<-e.555 ; s.110 <-s.556 ; } <F1160 e.552 , e.553 , e.554 , e.555 , s.556 >  <- e.out ; 
+Content: F1288 F1160 GRAPH 
+
+* Format: <GRAPH1 > <- { e.out }
+GRAPH1 { 
+e.1 -> ((Symbol )s.110 )((RightTape )e.104 )e.1 ;  {e.104 <-e.552 ; B <-e.553 ; B <-e.554 ; ((N ))<-e.555 ; s.110 <-s.556 ; } <F1160 e.552 , e.553 , e.554 , e.555 , s.556 >  <- e.770 ; {e.770 <-e.out ; } /* output */}
+
+* Format: <F1288 e.552 e.555 e.621 s.624 > <- { e.out }
+F1288 { 
+    +  e.555 -> ((s.627 )e.625 )e.555 ;  s.624 -> Q ;  
+:{ 
+    +  e.555 -> [];  e.621 -> ((s.632 )e.630 )e.621 ;  s.627 -> N ;  
+:{ 
+    +  e.621 -> [];  s.632 -> N ;  {((tm )((LeftTape )((Nod )((Cell )B )((Nod )((Cell )Q )((Nod )((Cell )Q )((Nod )((Cell )Q )((Nod )((Cell )Q )((Nod )((Cell )B )((Nod )((N ))))))))))((Symbol )B )((RightTape )((Nod )((Cell )B )((Nod )((Cell )B )((Nod )((N )))))))<-e.out ; } /* output */
+    +  e.621 -> ((Nod )((s.666 )e.664 )e.633 );  e.630 -> s.645 ;  s.632 -> Cell ;  {e.633 <-e.633 ; e.664 <-e.654 ; s.666 <-s.656 ; } {
+:{ 
+    +  e.633 -> [];  s.656 -> N ;  {B <-e.661 ; ((Cell )B )((Nod )((N )))<-e.662 ; } /* output */
+    +  e.633 -> ((Nod )e.657 );  s.656 -> Cell ;  {e.654 <-e.661 ; e.657 <-e.662 ; } /* output */
+}; 
+} <- {e.661 e.662 };
+{((Nod )((Cell )e.661 )((Nod )e.662 ))<-e.552 ; Q <-e.553 ; Q <-e.554 ; ((Cell )Q )((Nod )((Cell )Q )((Nod )((Cell )B )((Nod )((N )))))<-e.555 ; s.645 <-s.556 ; } <F1160 e.552 , e.553 , e.554 , e.555 , s.556 >  <- e.764 ; {e.764 <-e.out ; } /* output */
+}; 
+
+    +  e.555 -> ((Nod )e.628 );  e.625 -> s.667 ;  s.627 -> Cell ;  {[] <-e.552 ; e.628 <-e.555 ; ((Cell )Q )((Nod )e.621 )<-e.621 ; s.667 <-s.624 ; } <F1288 e.552 , e.555 , e.621 , s.624 >  <- e.765 ; {e.765 <-e.out ; } /* output */
+}; 
+
+    +  e.621 -> ((s.671 )e.669 )e.621 ;  s.624 -> B ;  
+:{ 
+    +  e.555 -> ((s.695 )e.693 )e.555 ;  e.621 -> [];  s.671 -> N ;  {e.552 <-e.552 ; e.555 <-e.555 ; e.669 <-e.669 ; e.693 <-e.681 ; s.695 <-s.683 ; } {
+:{ 
+    +  e.555 -> [];  s.683 -> N ;  {B <-e.688 ; ((Cell )B )((Nod )((N )))<-e.689 ; } /* output */
+    +  e.555 -> ((Nod )e.684 );  s.683 -> Cell ;  {e.681 <-e.688 ; e.684 <-e.689 ; } /* output */
+}; 
+} <- {e.688 e.689 };
+{((tm )((LeftTape )((Nod )((Cell )B )((Nod )((Cell )Q )((Nod )((Cell )Q )((Nod )((Cell )Q )((Nod )((Cell )e.688 )((Nod )e.689 )))))))((Symbol )B )((RightTape )((Nod )((Cell )B )((Nod )((Cell )B )((Nod )((N )))))))<-e.out ; } /* output */
+    +  e.555 -> ((s.717 )e.715 )e.555 ;  e.621 -> ((Nod )((s.730 )e.728 )e.672 );  e.669 -> s.696 ;  s.671 -> Cell ;  {e.552 <-e.552 ; e.555 <-e.555 ; ((s.730 )e.728 )e.672 <-e.672 ; s.696 <-s.696 ; e.715 <-e.702 ; s.717 <-s.704 ; } {
+:{ 
+    +  e.555 -> [];  s.704 -> N ;  {B <-e.709 ; ((Cell )B )((Nod )((N )))<-e.710 ; } /* output */
+    +  e.555 -> ((Nod )e.705 );  s.704 -> Cell ;  {e.702 <-e.709 ; e.705 <-e.710 ; } /* output */
+}; 
+} <- {e.709 e.710 };
+{e.672 <-e.672 ; e.728 <-e.718 ; s.730 <-s.720 ; } {
+:{ 
+    +  e.672 -> [];  s.720 -> N ;  {B <-e.725 ; ((Cell )B )((Nod )((N )))<-e.726 ; } /* output */
+    +  e.672 -> ((Nod )e.721 );  s.720 -> Cell ;  {e.718 <-e.725 ; e.721 <-e.726 ; } /* output */
+}; 
+} <- {e.725 e.726 };
+{((Nod )((Cell )e.725 )((Nod )e.726 ))<-e.552 ; Q <-e.553 ; Q <-e.554 ; ((Cell )Q )((Nod )((Cell )e.709 )((Nod )e.710 ))<-e.555 ; s.696 <-s.556 ; } <F1160 e.552 , e.553 , e.554 , e.555 , s.556 >  <- e.766 ; {e.766 <-e.out ; } /* output */
+}; 
+
+}
+
+* Format: <F1160 e.552 e.553 e.554 e.555 s.556 > <- { e.out }
+F1160 { 
+    +  e.552 -> ((Nod )((s.561 )e.559 )e.557 );  s.556 -> B ;  {e.557 <-e.557 ; e.559 <-e.559 ; s.561 <-s.561 ; } {
+:{ 
+    +  e.557 -> [];  s.561 -> N ;  {[] <-e.568 ; } /* output */
+    +  e.559 -> s.567 ;  s.561 -> Cell ;  {s.567 <-e.568 ; } /* output */
+}; 
+} <- {e.568 };
+
+:{ 
+    +  e.557 -> [];  s.561 -> N ;  {e.553 <-e.553 ; e.554 <-e.554 ; e.555 <-e.555 ; e.568 <-e.568 ; } {{((tm )((LeftTape )((Nod )((Cell )B )((Nod )((Cell )e.553 )((Nod )((Cell )e.554 )((Nod )e.555 )))))((Symbol )e.568 )((RightTape )((Nod ))))<-e.out ; } /* output */} <- {e.out };
+{e.out <-e.out ; } /* output */
+    +  e.557 -> ((Nod )((s.577 )e.575 )e.573 );  s.561 -> Cell ;  
+:{ 
+    +  e.573 -> [];  s.577 -> N ;  {e.553 <-e.553 ; e.554 <-e.554 ; e.555 <-e.555 ; e.568 <-e.568 ; } {{((tm )((LeftTape )((Nod )((Cell )B )((Nod )((Cell )e.553 )((Nod )((Cell )e.554 )((Nod )e.555 )))))((Symbol )e.568 )((RightTape )((Nod )((Cell )B )((Nod )((Cell )B )((Nod )((N )))))))<-e.out ; } /* output */} <- {e.out };
+{e.out <-e.out ; } /* output */
+    +  e.573 -> ((Nod )e.578 );  s.577 -> Cell ;  {e.553 <-e.553 ; e.554 <-e.554 ; e.555 <-e.555 ; e.568 <-e.568 ; e.575 <-e.575 ; e.578 <-e.578 ; } {{((tm )((LeftTape )((Nod )((Cell )B )((Nod )((Cell )e.553 )((Nod )((Cell )e.554 )((Nod )e.555 )))))((Symbol )e.568 )((RightTape )((Nod )((Cell )e.575 )((Nod )e.578 ))))<-e.out ; } /* output */} <- {e.out };
+{e.out <-e.out ; } /* output */
+}; 
+
+}; 
+
+    +  
+:{ 
+    +  e.552 -> ((Nod )((Cell )s.596 )((Nod )((s.615 )e.613 )e.611 ));  s.556 -> Q ;  {e.611 <-e.599 ; e.613 <-e.601 ; s.615 <-s.603 ; } {
+:{ 
+    +  e.599 -> [];  s.603 -> N ;  {B <-e.608 ; ((Cell )B )((Nod )((N )))<-e.609 ; } /* output */
+    +  e.599 -> ((Nod )e.604 );  s.603 -> Cell ;  {e.601 <-e.608 ; e.604 <-e.609 ; } /* output */
+}; 
+} <- {e.608 e.609 };
+{((Nod )((Cell )e.608 )((Nod )e.609 ))<-e.552 ; Q <-e.553 ; e.553 <-e.554 ; ((Cell )e.554 )((Nod )e.555 )<-e.555 ; s.596 <-s.556 ; } <F1160 e.552 , e.553 , e.554 , e.555 , s.556 >  <- e.767 ; {e.767 <-e.out ; } /* output */
+    +  e.552 -> ((Nod )e.621 )e.552 ;  e.553 -> s.623 ;  s.556 -> P ;  
+:{ 
+    +  e.554 -> s.624 ;  s.623 -> Q ;  {e.552 <-e.552 ; e.555 <-e.555 ; e.621 <-e.621 ; s.624 <-s.624 ; } <F1288 e.552 , e.555 , e.621 , s.624 >  <- e.768 ; {e.768 <-e.out ; } /* output */
+    +  e.621 -> ((s.733 )e.731 )e.621 ;  s.623 -> B ;  
+:{ 
+    +  e.621 -> [];  s.733 -> N ;  {((tm )((LeftTape )((Nod )((Cell )B )((Nod )((Cell )Q )((Nod )((Cell )Q )((Nod )((Cell )e.554 )((Nod )e.555 ))))))((Symbol )B )((RightTape )((Nod )((Cell )B )((Nod )((Cell )B )((Nod )((N )))))))<-e.out ; } /* output */
+    +  e.621 -> ((Nod )((s.763 )e.761 )e.734 );  e.731 -> s.744 ;  s.733 -> Cell ;  {e.734 <-e.734 ; e.761 <-e.751 ; s.763 <-s.753 ; } {
+:{ 
+    +  e.734 -> [];  s.753 -> N ;  {B <-e.758 ; ((Cell )B )((Nod )((N )))<-e.759 ; } /* output */
+    +  e.734 -> ((Nod )e.754 );  s.753 -> Cell ;  {e.751 <-e.758 ; e.754 <-e.759 ; } /* output */
+}; 
+} <- {e.758 e.759 };
+{((Nod )((Cell )e.758 )((Nod )e.759 ))<-e.552 ; Q <-e.553 ; Q <-e.554 ; ((Cell )e.554 )((Nod )e.555 )<-e.555 ; s.744 <-s.556 ; } <F1160 e.552 , e.553 , e.554 , e.555 , s.556 >  <- e.769 ; {e.769 <-e.out ; } /* output */
+}; 
+
+}; 
+
+}; 
+
+}
+Finish: Thu Dec 17 04:08:10 2026

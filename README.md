@@ -1,15 +1,15 @@
-# korlukov-legacy-archive
+# karliukou-legacy-archive
 
 **Архив наследия: исходные материалы, дистрибутивы и журналы экспериментов воспроизведения (2001–2026)**
 
-> EN: Legacy archive behind the `korlukov-double` stand: source materials,
+> EN: Legacy archive behind the `karliukou-double` stand: source materials,
 > SCP4/Refal5 distribution components, 2001 reference results, and the full
 > experiment logs of the 2026 replication («hour of machine time → second»).
 > © Pavel Karliukou, 2026. **All rights reserved** — see `LICENSE`.
 
 ## Зачем этот репозиторий
 
-Стенд 2026 г. (`korlukov-double`) воспроизводит работу 2002 г.
+Стенд 2026 г. (`karliukou-double`) воспроизводит работу 2002 г.
 «Supercompilation of Double Interpretation. (How One Hour of the Machine's Time
 Can Be Turned to One Second)». Этот архив хранит **первичные материалы**, на
 которых стенд построен, и **журналы**, доказывающие совпадение результатов.
@@ -31,7 +31,7 @@ Can Be Turned to One Second)». Этот архив хранит **первич�
 
 Все продукты 2026 г. (генератор `.ref → C`, система байт-сверки, tier-3,
 инструменты LLM-агентов, доклады для инвесторов) — в репозитории
-**`korlukov-double`**. Результаты воспроизведения: сверка с `reference_2001/`,
+**`karliukou-double`**. Результаты воспроизведения: сверка с `reference_2001/`,
 ×3777 шагов / ×1063 wall-clock, «час→секунда» по кВт·ч.
 
 ## Атрибуция и права

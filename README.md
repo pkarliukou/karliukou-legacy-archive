@@ -5,7 +5,8 @@
 > EN: Legacy archive behind the `karliukou-double` stand: source materials,
 > SCP4/Refal5 distribution components, 2001 reference results, and the full
 > experiment logs of the 2026 replication («hour of machine time → second»).
-> © Pavel Karliukou, 2026. **All rights reserved** — see `LICENSE`.
+> Original 2026 materials © Pavel Karliukou; third-party materials remain
+> under their owners' rights — see `LICENSE`.
 
 ## Зачем этот репозиторий
 
@@ -19,7 +20,7 @@ Can Be Turned to One Second)». Этот архив хранит **первич�
 - `korl_sources/` — исходные материалы автора работы
 - `reference_2001/` — эталонные результаты 2001 г. (точка сверки воспроизведения)
 - `doc/` — документация
-- `inr/`, `scpout/`, `pgraph/`, `mt_run/`, `MT_in_Refal5/` — рабочие каталоги
+- `inr/`, `mt_run/`, `MT_in_Refal5/` — рабочие каталоги
   дистрибутива SCP4 и машин
 - `Gtime.ref`, `Gtime.bat` — харнесс замеров из статьи (методология «час→секунда»)
 - `vt_*.*`, `xt*.bat`, `demo.bat`, `refcall.bat` — скрипты прогонов и конфигурации
@@ -44,6 +45,16 @@ Can Be Turned to One Second)». Этот архив хранит **первич�
 
 ## Лицензия
 
-© Корлюков Павел Николаевич (Pavel Karliukou), 2026. **Все права сохранены**
-(см. `LICENSE`): просмотр и изучение разрешены; использование и распространение —
-только с письменного разрешения.
+Архив намеренно закрыт для свободного распространения — он содержит материалы,
+которые правообладатель архива не вправе открыть. Две области (полный текст и
+списки файлов — в `LICENSE`):
+
+- **Оригинальные материалы 2026 г.** (`ARCHIVE_INVENTORY.md`, скрипты `*.sh`,
+  журналы и замеры воспроизведения) — © П.Н. Корлюков, все права сохранены;
+  использование — только с письменного разрешения.
+- **Легаси-материалы** (дистрибутив SCP4/Рефал-5, демо 2001 г., статья 2002 г.,
+  эталоны `reference_2001/`, машина Тьюринга на Рефале) — под правами их
+  правообладателей; коммерческое использование — по их разрешению.
+
+Открытым (Apache-2.0 / CC BY 4.0) является репозиторий стенда
+**`karliukou-double`** — см. его `LICENSE` и `NOTICE`.

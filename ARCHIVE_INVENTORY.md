@@ -7,15 +7,15 @@
 
 ## 1. Каталоги
 
-| Каталог | Содержимое | Объём |
-|---|---|---|
-| `reference_2001/` | эталонные результаты 2001 г. по пяти семействам машин Тьюринга: `TM`, `TMDoublePQ`, `TMNDoublePQ`, `TMNPQ`, `TMPQ` | 70 файлов |
-| `korl_sources/` | исходные материалы автора: текст работы 2002 г. (`paper.txt`), PDF статьи «Karliukou_Nemytykh.pdf», демо-дистрибутив `demo_scp4xslt.zip` | 3 |
-| `MT_in_Refal5/` | машина Тьюринга на Рефале-5: исходники (`r_turing*.ref`, `turing*.ref`, `r_go.*`), журналы прогонов (`logs_cgr.txt`, `logs_scp4.txt`, `logs_inrefp.txt`, `logs_redund.txt`, `time_sc.txt`, `diff_turing.txt`), каталог `trace` | 21 |
-| `mt_run/` | рабочая копия прогонов машины Тьюринга (`inr/`, журналы, `r_turing_new.ref`) | 7 |
-| `inr/` | ядро дистрибутива SCP4/Refal5: драйверы (`VT.ref`, `Gscp.ref`, `Gscp_2.ref`, `Gref.ref`, `Gmst.mst`), XML/XSLT-мосты (`XmlRef5`, `XsltRef5`, `DtdRef5`), пробы (`xxx*.ref/rsl`) | 18 |
-| `doc/` | документация дистрибутива: `install.txt`, `readme.txt`, `use.txt` | 3 |
-| корень | харнесс замеров `Gtime.ref`/`Gtime.bat` (методология «час→секунда»), скрипты прогонов `vt_scp*.*`, `xt*.bat`, `demo.bat`, `refcall.bat`, журналы `log_*.txt`, `logs_*.txt`, `time_*.txt`, `diff_*.txt` | — |
+| Каталог | Содержимое | Объём | Права (LICENSE) |
+|---|---|---|---|
+| `reference_2001/` | эталонные результаты 2001 г. по пяти семействам машин Тьюринга: `TM`, `TMDoublePQ`, `TMNDoublePQ`, `TMNPQ`, `TMPQ` | 70 файлов | B — © A.V. Korlyukov, 2001 |
+| `korl_sources/` | исходные материалы автора: текст работы 2002 г. (`paper.txt`), PDF статьи «Karliukou_Nemytykh.pdf», демо-дистрибутив `demo_scp4xslt.zip` | 3 | B — © авторы статьи / А.В. Корлюков |
+| `MT_in_Refal5/` | машина Тьюринга на Рефале-5: исходники (`r_turing*.ref`, `turing*.ref`, `r_go.*`), журналы прогонов (`logs_cgr.txt`, `logs_scp4.txt`, `logs_inrefp.txt`, `logs_redund.txt`, `time_sc.txt`, `diff_turing.txt`), каталог `trace` | 21 | B — легаси-материалы, 2001 |
+| `mt_run/` | рабочая копия прогонов машины Тьюринга (`inr/`, журналы, `r_turing_new.ref`) | 7 | B — легаси-материалы |
+| `inr/` | ядро дистрибутива SCP4/Refal5: драйверы (`VT.ref`, `Gscp.ref`, `Gscp_2.ref`, `Gref.ref`, `Gmst.mst`), XML/XSLT-мосты (`XmlRef5`, `XsltRef5`, `DtdRef5`), пробы (`xxx*.ref/rsl`) | 18 | B — © А.П. Немытых / проект Refal |
+| `doc/` | документация дистрибутива: `install.txt`, `readme.txt`, `use.txt` | 3 | B — легаси-дистрибутив |
+| корень | харнесс замеров `Gtime.ref`/`Gtime.bat` (методология «час→секунда»), скрипты прогонов `vt_scp*.*`, `xt*.bat`, `demo.bat`, `refcall.bat`, журналы `log_*.txt`, `logs_*.txt`, `time_*.txt`, `diff_*.txt` | — | смешанный: `*.sh`, `log_*`/`time_*`/`diff_*`/`trace`, `ARCHIVE_INVENTORY.md` — **A** (© 2026); `Gtime.*`, `*.bat`, `*.htm`, `readme.txt`, `install.txt` — **B** (легаси) |
 
 ## 2. Форматы файлов
 

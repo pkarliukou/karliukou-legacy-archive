@@ -34,7 +34,8 @@
 
 | Файл архива | Что эталонизирует | Где и чем подтверждено в `karliukou-double` |
 |---|---|---|
-| `reference_2001/TMDoublePQ/{s,r}_TMDoublePQ16.xml` | байт-точный выход машины n=16 | `examples/TMg16.xml` → `bench/tm_interp.py` и генератор `bench/refal2c` — совпадение байт-в-байт (харнесс `verify.sh`, `bench/golden.py`) |
+| `reference_2001/TMDoublePQ/{s,r}_TMDoublePQ16.xml` | байт-точный выход машины n=16 | `examples/TMg16.xml` → `bench/tm_interp.py`, генератор `bench/refal2c` и остаток `r_TMDoublePQ_2.ref` (бинарь проход-2) — совпадение байт-в-байт (харнесс `verify.sh`, `bench/golden.py`, `bench/fam/matrix.py`); конвенция входа n=16 (k=n+6, j=5) ≡ `examples/TMg16.xml` |
+| `reference_2001/{TM,TMPQ,TMNPQ,TMNDoublePQ}/` | остатки и эталоны ещё четырёх семейств 2001 (r_/s_X{,16}.xml/.txt/.ref) | входы восстановлены перебором: `karliukou-double/bench/fam/inputs/` (+ `search.py`); байт-матрица «проход-2 == проход-1 == эталон» 8/8 — `bench/fam/matrix.py`; TM ≡ TMDoublePQ по SHA-256 выходов; для TM/TMPQ сверка с `bench/tm_interp.py` (4/4), N-семейства — вне модели oracle (маркер `((N))`) |
 | `reference_2001/TMDoublePQ/r_TMDoublePQ16.txt` | шаги и секунды REF (n=16): 1 966 801 / 14.631 с | воспроизведено двойной интерпретацией (`bench/double_interp*`, `out/sc_time/bakeoff_2026.json`); шаги сверены формулой 2n²+7 |
 | `reference_2001/TMDoublePQ/s_TMDoublePQ16.txt` | шаги SCP (n=16): 16 747 / 0.350 с | «шитый» кодогенератор `bench/refal2c` (D2): 0.58 мкс на n=64 — порядок величин сохранён |
 | `reference_2001/TMDoublePQ/r_TMDoublePQ.ref`, `r_TMDoublePQ_2.ref` | остатки проходов 1 и 2 (289 и 56 строк) | `result/TMDoublePQ/` (воспроизведение SCP4 в стенде, совпадение строка-в-строку) |

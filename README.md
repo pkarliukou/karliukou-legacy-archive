@@ -1,5 +1,7 @@
 # karliukou-legacy-archive
 
+[![CI](https://github.com/pkarliukou/karliukou-legacy-archive/actions/workflows/ci.yml/badge.svg)](https://github.com/pkarliukou/karliukou-legacy-archive/actions/workflows/ci.yml)
+
 **Архив наследия: исходные материалы, дистрибутивы и журналы экспериментов воспроизведения (2001–2026)**
 
 > EN: Legacy archive behind the `karliukou-double` stand: source materials,
@@ -7,6 +9,9 @@
 > experiment logs of the 2026 replication («hour of machine time → second»).
 > Original 2026 materials © Pavel Karliukou; third-party materials remain
 > under their owners' rights — see `LICENSE`.
+>
+> **Состояние:** CI сверяет опись с фактом (число файлов по каталогам) и
+> внутренние ссылки; лицензия — закрытая, две области (`LICENSE`).
 
 ## Зачем этот репозиторий
 

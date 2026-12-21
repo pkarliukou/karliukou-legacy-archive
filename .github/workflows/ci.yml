@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: СУДЬЯ — опись архива · внутренние ссылки
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout архива
+        uses: actions/checkout@v4
+
+      - name: «Опись не врёт» — каталоги и число файлов (§1)
+        run: python3 .github/judges/inventory.py
+
+      - name: Документация — внутренние ссылки
+        run: |
+          python3 - <<'EOF'
+          import os, re, sys
+          SKIP = {'.git', '__pycache__'}
+          bad = []
+          for root, dirs, files in os.walk('.'):
+              dirs[:] = [d for d in dirs if d not in SKIP]
+              for fn in files:
+                  if not fn.endswith('.md'):
+                      continue
+                  p = os.path.join(root, fn)
+                  text = open(p, encoding='utf-8').read()
+                  for m in re.finditer(r'\]\(([^)\s]+)\)', text):
+                      link = m.group(1)
+                      if link.startswith(('http://', 'https://', 'mailto:', '#')):
+                          continue
+                      link = link.split('#')[0]
+                      if not link:
+                          continue
+                      target = os.path.normpath(os.path.join(root, link))
+                      if not os.path.exists(target):
+                          bad.append(f'{p}: {link}')
+          if bad:
+              print('БИТЫЕ ВНУТРЕННИЕ ССЫЛКИ:')
+              print('\n'.join(bad))
+              sys.exit(1)
+          print('внутренние ссылки OK')
+          EOF

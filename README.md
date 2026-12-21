@@ -8,7 +8,9 @@
 > SCP4/Refal5 distribution components, 2001 reference results, and the full
 > experiment logs of the 2026 replication («hour of machine time → second»).
 > Original 2026 materials © Pavel Karliukou; third-party materials remain
-> under their owners' rights — see `LICENSE`.
+> under their owners' rights — see `LICENSE`. SCP4/Refal5 distribution
+> materials and the 2002 paper are published with the written permission
+> of A. P. Nemytykh (December 2026).
 >
 > **Состояние:** CI сверяет опись с фактом (число файлов по каталогам) и
 > внутренние ссылки; лицензия — закрытая, две области (`LICENSE`).
@@ -45,8 +47,10 @@ Can Be Turned to One Second)». Этот архив хранит **первич�
 Дистрибутив SCP4, библиотеки Refal5, материалы курса и примеры принадлежат
 **их правообладателям**; данный архив опубликован в исторических,
 исследовательских и образовательных целях с указанием авторства.
-Коммерческое использование третьих материалов — по разрешению их
-правообладателей. Стенд и документы 2026 г. — © П.Н. Корлюков.
+Публикация материалов проекта Refal / SCP4 и статьи 2002 г. — с
+**письменного разрешения А. П. Немытыха** (декабрь 2026 г.; условия —
+в `LICENSE`, область B). Коммерческое использование третьих материалов —
+по разрешению их правообладателей. Стенд и документы 2026 г. — © П.Н. Корлюков.
 
 ## Лицензия
 
